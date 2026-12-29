@@ -1,6 +1,6 @@
 /* Application installable : garde une copie des pages pour marcher sans connexion. Aucune réponse n'est conservée.
    En ligne, la dernière version est toujours demandée d'abord. */
-const CACHE = "itilib-d63a965b76", PAGES = ["./","index.html","intimite-vie-affective/","intimite-vie-affective/index.html","manifest.webmanifest","icones/icone-192.png"];
+const CACHE = "itilib-a7aea358c7", PAGES = ["./","index.html","intimite-vie-affective/","intimite-vie-affective/index.html","manifest.webmanifest","icones/icone-192.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PAGES.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k.startsWith("itilib-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

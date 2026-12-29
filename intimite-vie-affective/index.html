@@ -38,6 +38,9 @@ a{color:var(--action)}button{font:inherit;color:inherit;cursor:pointer;-webkit-t
 .logo{width:38px;height:38px;flex:none;overflow:visible}.logo path,.logo circle{transition:transform .7s var(--ressort);transform-origin:26px 46px}
 @media(hover:hover){:is(.marque,.itilib):hover .logo path:nth-of-type(2){transform:rotate(7deg)}:is(.marque,.itilib):hover .logo path:nth-of-type(1),:is(.marque,.itilib):hover .logo path:nth-of-type(3){transform:rotate(-7deg)}:is(.marque,.itilib):hover .logo circle{transform:translateY(-3px)}}
 .pic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.menu{color:#fff;text-decoration:none}.menu i{font-style:normal;display:flex;align-items:center;gap:8px;min-height:46px;padding:3px 18px 3px 9px;border:1px solid #5fbdb673;border-radius:99px;background:#ffffff0f;transition:background .2s,border-color .2s}.menu i:hover{background:#ffffff24;border-color:#7ff0c8}.menu .logo{width:32px;height:32px}.menu b{font-size:17px;font-weight:650;letter-spacing:0}
+.vers{display:flex;align-items:center;gap:4px;min-height:44px;margin:-14px auto 14px;padding:6px 16px 6px 8px;border:1px solid var(--trait);border-radius:99px;background:var(--fond);color:var(--action);font-size:16px;transition:border-color .2s}.vers:hover{border-color:var(--action)}.vers .pic{width:20px;height:20px}
+a.vide{display:inline-flex;align-items:center;text-decoration:none}
 .outils{display:flex;align-items:center;flex:none;border:1px solid #5fbdb673;border-radius:99px;padding:3px;background:#ffffff0f}
 .haut button{color:#fff}.discret{background:none;border:0;border-radius:99px;min-height:44px;padding:8px 18px;transition:background .2s}.discret:hover{background:#ffffff1f}
 .haut .secours{display:flex;align-items:center;gap:6px;background-color:#bdeee0;background-image:linear-gradient(100deg,#c4f7e4,#bfe2fb);color:#05262b;border:0;border-radius:99px;min-height:44px;padding:8px 18px 8px 12px;font-weight:700;transition:transform .3s var(--ressort)}.haut .secours:active{transform:scale(.95)}.secours .pic{width:28px;height:28px;padding:6px;border-radius:50%;background:#07282e;color:var(--orange);stroke-width:1}
@@ -62,7 +65,10 @@ a{color:var(--action)}button{font:inherit;color:inherit;cursor:pointer;-webkit-t
 
 /* Accueil */
 .une{position:relative;overflow:clip;isolation:isolate;padding:190px max(18px,5vw) clamp(26px,4vw,48px);background-image:radial-gradient(90% 120% at 0 100%,#0f5a55 0,transparent 60%),radial-gradient(70% 90% at 55% 0,#0d4566 0,transparent 65%)}
-.filaments{position:absolute;inset:0 0 auto;z-index:-1;width:100%;height:168px;pointer-events:none;mask-image:linear-gradient(#000 38%,#0007 66%,transparent 92%)}
+.filaments{position:absolute;inset:0 0 auto;z-index:-1;width:100%;pointer-events:none;fill:none;stroke-linecap:round}.filaments .v{stroke:#6fdcba}.filaments .b{stroke:#7dc0f0}
+.filaments path{stroke-dasharray:1 3;animation:trace 2.6s var(--d) cubic-bezier(.45,.05,.25,1) both}
+@supports(animation-timeline:scroll()){.filaments path{animation:trace 2.6s var(--d) cubic-bezier(.45,.05,.25,1) both,retrait linear both;animation-timeline:auto,scroll(root);animation-range:normal,20px 440px;animation-composition:replace,add}}
+@keyframes retrait{from{stroke-dashoffset:0}to{stroke-dashoffset:1.02}}.ferme .filaments path{animation:none;stroke-dashoffset:1}
 .retour{display:flex;align-items:center;justify-content:center;gap:4px;width:max-content;min-height:44px;margin:14px auto 0;padding:0 14px 0 6px;color:#fff;text-decoration:none;font-size:16px}.retour .pic{width:20px;height:20px}.retour:hover{text-decoration:underline;text-underline-offset:5px}
 .une h1{font-size:clamp(46px,6.2vw,92px);line-height:1;letter-spacing:-.035em;font-weight:var(--gras);color:#fff;max-width:6.4em}.une h1 span{display:block;color:#a9dcd0}
 .une h1::after{content:"";display:block;width:60px;height:4px;border-radius:4px;background:linear-gradient(90deg,#6fdcba,#7dc0f0);margin:22px 0 20px}
@@ -221,14 +227,14 @@ dialog::backdrop{background:rgb(4 28 33/.66);backdrop-filter:blur(8px)}.dlg{padd
 }
 @media(max-width:599px){
  .plan{padding-inline:12px}.branches{gap:12px 34px}.branche{padding:12px 9px;font-size:16px;border-radius:16px}.impair .branche:last-child{width:62%}.tige{padding:22px 18px 8px;border-radius:22px;margin-bottom:34px}.nuage{padding:20px 16px;border-radius:22px}.rameaux{width:100%}
- .haut{padding:6px 14px 6px 16px;gap:8px}.marque{gap:6px}.marque b{font-size:22px}.marque span{display:none}.logo{width:34px;height:34px}.discret,.haut .secours{font-size:15px}.discret{padding:8px 8px 8px 11px}.haut .secours{padding:8px 11px 8px 7px;gap:4px}.secours .pic{width:20px;height:20px;padding:4px}.outils{padding:2px}.ruban{flex:1 0 132px}
- .une{padding:138px 18px 22px}.filaments{height:124px}.une h1{font-size:clamp(38px,12.6vw,60px)}.une .sous{font-size:clamp(18px,5.4vw,23px)}
+ .haut{padding:6px 14px 6px 16px;gap:8px}.marque{gap:6px}.marque b{font-size:22px}.menu b{font-size:16px}.menu{flex:none}.menu i{padding:3px 12px 3px 7px;gap:5px}.menu .logo{width:27px;height:27px}.marque span{display:none}.logo{width:34px;height:34px}.discret,.haut .secours{font-size:15px}.discret{padding:8px 8px 8px 11px}.haut .secours{padding:8px 11px 8px 7px;gap:4px}.secours .pic{width:20px;height:20px;padding:4px}.outils{padding:2px}.ruban{flex:1 0 132px}
+ .une{padding:138px 18px 22px}.une h1{font-size:clamp(38px,12.6vw,60px)}.une .sous{font-size:clamp(18px,5.4vw,23px)}
  .piliers{margin:32px -8px 0}.piliers li{padding:0 2px}.piliers i{width:60px;height:60px;margin-bottom:9px}.piliers .pic{width:32px;height:32px;stroke-width:1.4}
  .lancer{gap:12px;margin-top:28px}.creme,.contour{gap:13px;padding:10px 15px 10px 10px}
  .verdict>.embleme{float:none;width:170px;margin:0 0 22px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.embleme path,.fils.neuf .r{stroke-dasharray:none}}
-.haut.serre .marque b{display:none}
+.haut.mini .secours .pic{display:none}.haut.mini .secours{padding-left:11px}.haut.serre .marque:not(.menu) b{display:none}.discret .pic{display:none}.haut.serre .menu~.outils .discret .pic{display:block}.haut.serre .menu~.outils .discret span{display:none}
 @media print{
  :root,:root[data-theme],.sombre{color-scheme:light}.embleme,.cond::before{display:none!important}*{animation:none!important}@page{size:A4;margin:14mm}
  body{font-size:10.5pt;line-height:1.38}.haut,.gestes-b,.annonce,.noprint,dialog{display:none!important}
@@ -271,9 +277,9 @@ html.ferme{overflow:hidden}
 <div class="tete">
 <p class="brouillon"><span class="court">Non validé : ne pas utiliser en situation réelle</span><span class="long"><b>Version de travail, non validée.</b> Ne pas utiliser pour une situation réelle.</span></p>
 <header class="haut">
-  <button type="button" class="marque" data-action="accueil" aria-label="Itilib, accueil de l'outil Intimité et vie affective en EHPAD"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="29" cy="8" r="6.6" fill="#ff9f1a"/><path fill="#3fc9bd" d="M12.500 9C21.500 12 27.500 19 26 31 17.500 27 12 20 12.500 9Z"/><path fill="#7fe0bf" d="M45 14.500C46 29 40 40 28.500 47 25.500 32.500 32 19.500 45 14.500Z"/><path fill="#35b9b1" d="M3 23.500C14.500 24.500 23 31 25.500 45.500 13 43 4 35 3 23.500Z"/></svg><b>Itilib</b><span>Intimité et vie affective en EHPAD</span></button>
+  <a class="marque menu" href="../index.html#acces" aria-label="Menu : tous les outils Itilib"><i><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="29" cy="8" r="6.6" fill="#ff9f1a"/><path fill="#3fc9bd" d="M12.500 9C21.500 12 27.500 19 26 31 17.500 27 12 20 12.500 9Z"/><path fill="#7fe0bf" d="M45 14.500C46 29 40 40 28.500 47 25.500 32.500 32 19.500 45 14.500Z"/><path fill="#35b9b1" d="M3 23.500C14.500 24.500 23 31 25.500 45.500 13 43 4 35 3 23.500Z"/></svg><b>Menu</b></i><span>Intimité et vie affective en EHPAD</span></a>
   <div class="outils">
-    <button type="button" class="discret" data-action="reperes">Repères</button>
+    <button type="button" class="discret" data-action="reperes" aria-label="Repères"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16"/><path d="M20 19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4a5 5 0 0 0-4 2 5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg><span>Repères</span></button>
     <button type="button" class="secours" data-action="aide"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.900 4a1.500 1.500 0 0 0-2.460-1.560l-9 9A1.500 1.500 0 0 0 5.500 14h4a.5.5 0 0 1 .470.670L8.100 20a1.500 1.500 0 0 0 2.470 1.560l9-9A1.500 1.500 0 0 0 18.500 10h-4a.5.5 0 0 1-.470-.670z"/></svg>Aide immédiate</button>
   </div>
 </header>
@@ -307,6 +313,11 @@ html.ferme{overflow:hidden}
   <h3>La consultation en ligne</h3>
   <p>Comme pour tout site, l'hébergeur reçoit des données techniques, dont l'adresse IP, pour afficher la page. L'outil ne lui envoie ni vos réponses, ni vos notes. Les liens des références ouvrent des sites extérieurs, qui ont leurs propres règles.</p>
   <div class="rang"><button type="button" class="plein" data-ferme>Fermer</button></div>
+</div></dialog>
+
+<dialog id="d-quitter" aria-labelledby="t-quitter"><div class="dlg">
+  <h2 id="t-quitter">Revenir au menu ?</h2><p>Votre réflexion en cours sera effacée, car rien n'est enregistré.</p>
+  <div class="rang"><button type="button" class="plein" data-ferme>Rester ici</button><a class="vide" id="quitter" href="#">Revenir au menu</a></div>
 </div></dialog>
 
 <dialog id="d-recommencer" aria-labelledby="t-rec"><div class="dlg">
@@ -1042,7 +1053,14 @@ globalThis.IP = globalThis.IP || {};
     o2: '<path pathLength="1" class="a" d="M4 34C40 34 50 62 80 48S120 34 156 34"/><path pathLength="1" class="b" d="M4 62C40 62 50 34 80 48S120 62 156 62"/><path pathLength="1" class="c" d="M80 14A34 34 0 1 1 79.9 14"/>',
     o3: '<path pathLength="1" class="a" d="M4 48H56"/><path pathLength="1" class="b" d="M156 48H116"/><circle class="p a" cx="56" cy="48" r="7"/><circle class="p b" cx="116" cy="48" r="7"/><path pathLength="1" class="c" d="M66 12A38 38 0 0 1 66 84"/>',
   };
+  const versAccueil = `<button type="button" class="vers" data-action="accueil">${IP.PICTOS.gauche}Accueil de l'outil</button>`;
   const embleme = (o, nomme = "") => `<svg class="embleme ${o}" viewBox="0 0 160 96" aria-hidden="true"${nomme && ' style="view-transition-name:embleme"'}>${TRACES[o] || TRACES.o2}</svg>`;
+
+  /* Revenir au menu efface la réflexion en cours : on prévient. Une situation fictive se quitte sans question. */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest?.("a.menu, a.retour"); if (!a || etat.exemple || !Object.keys(etat.rep).length || a.target) return;
+    e.preventDefault(); $("#quitter").href = a.getAttribute("href"); $("#d-quitter").showModal();
+  });
 
   /* ---------- Accueil ---------- */
   const THEMES = {
@@ -1071,7 +1089,7 @@ globalThis.IP = globalThis.IP || {};
   }
   function accueil() {
     const P = IP.PICTOS, piliers = [["tete", "Comprendre", "les situations"], ["balance", "Respecter", "les personnes"], ["mains", "Adapter", "l'accompagnement"]];
-    zone.innerHTML = `<div class="une sombre"><canvas class="filaments" aria-hidden="true"></canvas>
+    zone.innerHTML = `<div class="une sombre"><svg class="filaments" aria-hidden="true"></svg>
       <div class="texte"><h1 tabindex="-1">Intimité et vie affective <span>en EHPAD</span></h1><p class="sous">Un outil de réflexion et d'accompagnement pour les professionnels.</p></div>
       <div class="agir"><ul class="piliers">${piliers.map(([k, a, b]) => `<li><i>${P[k]}</i><b>${a}</b> <span>${esc(b)}</span></li>`).join("")}</ul>
       <div class="lancer"><button type="button" class="creme" data-action="commencer"><i class="tuile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.800v12.400l10-6.200z"/></svg></i><b>Commencer la réflexion</b>${P.droite}</button><button type="button" class="contour" data-action="entrainer"><i class="tuile">${P.livre}</i><span>M'entraîner sur un exemple</span>${P.droite}</button></div></div>${IP.RETOUR ? `<a class="retour" href="${esc(IP.RETOUR)}"${/^https/.test(IP.RETOUR) ? ' target="_blank" rel="noopener"' : ""}>${P.gauche}Tous les outils</a>` : ""}</div>
@@ -1092,21 +1110,33 @@ globalThis.IP = globalThis.IP || {};
       const b = [...document.querySelectorAll(boite)], l = [...document.querySelectorAll(texte)]; let t = max; if (!l.length) continue;
       const poser = () => b.forEach((x) => { x.style.fontSize = t + "px"; }); for (poser(); deborde(l) && t > 10; poser()) t -= 0.5;
     }
-    const h = $(".haut"), m = $(".marque"); h.classList.remove("serre"); h.classList.toggle("serre", m.scrollWidth > m.clientWidth + 1);
+    const h = $(".haut"), m = $(".marque"); h.classList.remove("serre"); const trop = () => m.scrollWidth > m.clientWidth + 1 || h.scrollWidth > h.clientWidth; h.classList.remove("mini");
+    if (trop()) h.classList.add("serre"); if (trop()) h.classList.add("mini");
+    /* Le titre laisse la place aux volutes, même en texte agrandi. */
+    const t1 = $(".une h1"); if (t1 && innerWidth < 900) { t1.style.fontSize = ""; const z = document.createRange(); z.selectNodeContents(t1.firstChild); let t = parseFloat(getComputedStyle(t1).fontSize); while (z.getBoundingClientRect().width > innerWidth * 0.71 && t > 26) t1.style.fontSize = (t -= 1) + "px"; }
   }
   addEventListener("resize", ajuster);
-  /* Deux faisceaux de fils fins, immobiles, en haut de l'accueil : ils se resserrent, s'ouvrent et se croisent. */
+  /* Volutes : deux rubans de fils naissent à droite du titre, montent et filent vers le haut à gauche.
+     Ils se tracent à l'arrivée, puis se rétractent et se redéploient au défilement, comme les emblèmes (style.css). */
   function filaments() {
-    const c = $(".filaments"), g = c.getContext("2d"), N = 16, TOUR = Math.PI * 2;
+    const c = $(".filaments"), une = $(".une"), N = 13, TOUR = Math.PI * 2; let vu = 0;
     function dessiner() {
-      const k = Math.min(3, devicePixelRatio || 1), L = c.clientWidth, H = c.clientHeight, ondes = L < 900 ? 1.25 : 2.25; c.width = L * k; c.height = H * k; g.setTransform(k, 0, 0, k, 0, 0);
-      for (const [teinte, sens] of [["125,192,240", -1], ["111,220,186", 1]]) for (let n = 0; n < N; n++) {
-        const e = n / (N - 1); g.beginPath();
-        for (let x = -4; x <= L + 6; x += 4) { const a = (x / L) * ondes * TOUR + 0.7, y = H * 0.5 + sens * H * (0.12 + 0.27 * e) * Math.sin(a + e * 0.55); x < 0 ? g.moveTo(x, y) : g.lineTo(x, y); }
-        g.strokeStyle = `rgba(${teinte},${(0.16 + 0.74 * e ** 2.2).toFixed(2)})`; g.lineWidth = n === N - 1 ? 1.5 : 0.8; g.stroke();
+      const L = une.clientWidth, H = une.clientHeight, t = $(".une h1").getBoundingClientRect(), b = une.getBoundingClientRect(), bas = t.bottom - b.top, etroit = L < 900; if (L === vu) return; vu = L;
+      const [p0, p1, p2, p3] = etroit ? [[L * 0.9, bas + 34], [L * 0.86, bas * 0.62], [L * 1.02, 34], [-40, 66]] : [[L * 0.47, Math.min(H - 30, bas + 150)], [L * 0.42, H * 0.5], [L * 0.56, 20], [-60, 96]];
+      const amp = etroit ? Math.min(46, L * 0.125) : 78, tours = etroit ? 1.55 : 2, P = etroit ? 70 : 110; let h = "";
+      for (const [cl, sens] of [["b", -1], ["v", 1]]) for (let n = 0; n < N; n++) {
+        const e = n / (N - 1), pts = [];
+        for (let i = 0; i <= P; i++) {
+          const u = i / P, w = 1 - u, f = (k) => w * w * w * p0[k] + 3 * w * w * u * p1[k] + 3 * w * u * u * p2[k] + u * u * u * p3[k], d = (k) => 3 * w * w * (p1[k] - p0[k]) + 6 * w * u * (p2[k] - p1[k]) + 3 * u * u * (p3[k] - p2[k]);
+          const dx = d(0), dy = d(1), l = Math.hypot(dx, dy) || 1, o = sens * amp * Math.min(1, 0.04 + u * 2.6) * (0.2 + 0.72 * e) * Math.sin(u * tours * TOUR + e * 0.55);
+          pts.push([f(0) - (dy / l) * o, f(1) + (dx / l) * o]);
+        }
+        let trace = `M${pts[0].map((x) => x.toFixed(1)).join(" ")}`; for (let i = 1; i < P; i++) trace += `Q${pts[i].map((x) => x.toFixed(1)).join(" ")} ${((pts[i][0] + pts[i + 1][0]) / 2).toFixed(1)} ${((pts[i][1] + pts[i + 1][1]) / 2).toFixed(1)}`;
+        h += `<path pathLength="1" class="${cl}" style="--d:${(n * 0.035 + (sens > 0 ? 0 : 0.2)).toFixed(2)}s" opacity="${(0.16 + 0.8 * e ** 2).toFixed(2)}" stroke-width="${n === N - 1 ? 1.6 : 0.9}" d="${trace}"/>`;
       }
+      c.setAttribute("viewBox", `0 0 ${L} ${H}`); c.style.height = H + "px"; c.innerHTML = h;
     }
-    new ResizeObserver(dessiner).observe(c);
+    document.fonts?.ready.then(() => { if (c.isConnected) { const suivi = new ResizeObserver(() => (c.isConnected ? dessiner() : suivi.disconnect())); suivi.observe(une); } });
   }
 
   /* ---------- Schéma ---------- */
@@ -1159,7 +1189,7 @@ globalThis.IP = globalThis.IP || {};
     }
     if (s.complete && !rouvert) h.push('<li class="borne"><span>7. Accompagner</span></li>', fin(s));
     const et = etapes(s, courant);
-    zone.innerHTML = `<div class="atelier"><div class="plan"><ol class="arbre"><li class="racine"><span>La situation</span></li>${h.join("")}</ol></div>
+    zone.innerHTML = `<div class="atelier"><div class="plan">${versAccueil}<ol class="arbre"><li class="racine"><span>La situation</span></li>${h.join("")}</ol></div>
       <aside class="cote" aria-label="Étapes"><div><h2>${et.titre}</h2>${et.liste}</div></aside><details class="barre"><summary>${et.court}</summary>${et.liste}</details></div>`;
     const cible = $(vers || (courant ? "#ouvert" : "#fin")) || $("#ouvert") || $("#fin");
     ($("[tabindex]", cible) || cible).focus({ preventScroll: true });
@@ -1237,7 +1267,7 @@ globalThis.IP = globalThis.IP || {};
     zone.innerHTML = `${etat.exemple ? `<div class="fictif"><b>Situation fictive.</b> ${esc(etat.exemple.texte)}</div>` : ""}
     <div class="verdict sombre ${s.orientation || ""}">${embleme(s.orientation || "o2", "x")}<p class="etiquette">Orientation d'accompagnement${s.complete ? "" : ", à ce stade"}</p><h1 tabindex="-1">${o ? o.nom : "Une réflexion à poursuivre"}</h1><p class="sens">${esc(o ? o.sens : "Il est trop tôt pour proposer une orientation. Occupez-vous d'abord des personnes.")}</p>
       <div class="concl">${s.situations.map((x) => `<div><h2>${esc(x.titre)}</h2><p>${esc(x.texte)}</p>${cause(s, x)}</div>`).join("")}</div></div>
-    <div class="gestes-b"><div class="rang" id="sorties">${s.complete ? "" : '<button type="button" class="plein" data-action="schema">Continuer la réflexion</button>'}${encadre ? "" : '<button type="button" class="plein" data-action="imprimer">Imprimer la synthèse</button>'}<button type="button" class="vide" data-action="copier">Copier la synthèse</button><button type="button" class="vide" data-action="revoir">Revoir le schéma</button><button type="button" class="lien" data-action="recommencer">Recommencer</button></div>${encadre ? '<p id="note-imp">Pour imprimer directement, utilisez le fichier de l\'outil sur votre ordinateur.</p>' : ""}</div>
+    <div class="gestes-b"><div class="rang" id="sorties">${s.complete ? "" : '<button type="button" class="plein" data-action="schema">Continuer la réflexion</button>'}${encadre ? "" : '<button type="button" class="plein" data-action="imprimer">Imprimer la synthèse</button>'}<button type="button" class="vide" data-action="copier">Copier la synthèse</button><button type="button" class="vide" data-action="revoir">Revoir le schéma</button><button type="button" class="lien" data-action="accueil">Accueil de l'outil</button><button type="button" class="lien" data-action="recommencer">Recommencer</button></div>${encadre ? '<p id="note-imp">Pour imprimer directement, utilisez le fichier de l\'outil sur votre ordinateur.</p>' : ""}</div>
     <div class="corps"><div>
       ${s.attentions.length ? `<div class="alertes">${s.attentions.map((a) => `<div class="encart${a.fort ? " soin" : ""}"><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p></div>`).join("")}</div>` : ""}
       <section>${titre("Accompagnement", "Proposé")}${s.actions.map((k) => `<div class="cond"><h3>${k.nom}</h3><ul>${k.actions.map((a) => `<li>${esc(a.texte)}<small>${esc("Pourquoi : " + a.car[0].toLowerCase() + a.car.slice(1))}</small><small class="inter">${esc("Intervenants : ")}<b>${esc(intervenants(a.qui))}</b></small></li>`).join("")}</ul></div>`).join("")}</section>
