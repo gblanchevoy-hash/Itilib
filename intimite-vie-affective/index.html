@@ -40,7 +40,7 @@ a{color:var(--action)}button{font:inherit;color:inherit;cursor:pointer;-webkit-t
 .pic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .outils{display:flex;align-items:center;flex:none;border:1px solid #5fbdb673;border-radius:99px;padding:3px;background:#ffffff0f}
 .haut button{color:#fff}.discret{background:none;border:0;border-radius:99px;min-height:44px;padding:8px 18px;transition:background .2s}.discret:hover{background:#ffffff1f}
-.haut .secours{display:flex;align-items:center;gap:6px;background:#fff;color:#04343a;border:0;border-radius:99px;min-height:44px;padding:8px 18px 8px 12px;font-weight:700;transition:transform .3s var(--ressort)}.haut .secours:active{transform:scale(.95)}.secours .pic{width:19px;height:19px;color:var(--orange);stroke-width:1}
+.haut .secours{display:flex;align-items:center;gap:6px;background-color:#bdeee0;background-image:linear-gradient(100deg,#c4f7e4,#bfe2fb);color:#05262b;border:0;border-radius:99px;min-height:44px;padding:8px 18px 8px 12px;font-weight:700;transition:transform .3s var(--ressort)}.haut .secours:active{transform:scale(.95)}.secours .pic{width:28px;height:28px;padding:6px;border-radius:50%;background:#07282e;color:var(--orange);stroke-width:1}
 .annonce:not(:empty){position:fixed;z-index:6;left:50%;bottom:max(84px,8vh);translate:-50% 0;width:max-content;max-width:min(560px,calc(100vw - 28px));background:var(--nuit);color:#fff;border-radius:16px;padding:14px 20px;pointer-events:none;box-shadow:0 18px 50px -12px #04202699;animation:avis 11s var(--doux) forwards}
 @keyframes avis{0%{opacity:0;transform:translateY(24px)}4%,94%{opacity:1;transform:none;visibility:visible}100%{opacity:0;visibility:hidden}}
 
@@ -70,9 +70,16 @@ a{color:var(--action)}button{font:inherit;color:inherit;cursor:pointer;-webkit-t
 .piliers{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr 1.24fr;text-align:center}.piliers li{margin:0;padding:0 5px;line-height:1.28;font-size:19px}.piliers li+li{border-left:1px solid #ffffff33}
 .piliers i{display:grid;place-items:center;width:78px;height:78px;margin:0 auto 12px;border-radius:50%;background:#ffffff12;border:1px solid #6fdcba66}.piliers li:nth-child(2) i{border-color:#7dc0f080}.piliers .pic{width:40px;height:40px;stroke-width:1.35;color:#fff}.piliers :is(b,span){display:block;white-space:nowrap}.piliers b{font-weight:600}.piliers span{color:#a9dcd0}
 .lancer{display:grid;gap:14px;margin-top:36px}
-.creme,.contour{min-height:64px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px;line-height:1.2;padding:8px 22px;transition:transform .4s var(--ressort),background .25s}.creme{background:#fff;color:#07343a;border:0;padding-left:10px}.creme b{flex:1;font-weight:700}.jouer{width:46px;height:46px;flex:none;transition:transform .5s var(--ressort)}.jouer circle{fill:#0b5f4c}
-.contour{background:none;color:#fff;border:1.5px solid #ffffff8c;font-size:18px}.contour .pic{width:27px;height:27px}.creme b,.contour span{white-space:nowrap}.marque b{white-space:nowrap}:is(.creme,.contour):active{transform:scale(.98)}
-@media(hover:hover){.creme:hover{transform:translateY(-3px)}.creme:hover .jouer{transform:scale(1.1)}.contour:hover{background:#ffffff1a}}
+/* Deux actions : la principale porte le dégradé des deux fils, la seconde n'en garde que le contour. */
+.creme,.contour{position:relative;overflow:hidden;min-height:70px;border-radius:22px;display:flex;align-items:center;gap:16px;text-align:left;line-height:1.2;padding:10px 20px 10px 11px;transition:transform .45s var(--ressort),box-shadow .35s}
+.creme{border:0;color:#05262b;font-size:20px;background-color:#86dfcf;background-image:linear-gradient(100deg,#7ff0c8,#86d9dc 52%,#8cc4ff);box-shadow:inset 0 1px #ffffffa6,0 18px 40px -18px #6fdccfb3}
+.contour{border:1.5px solid transparent;color:#fff;font-size:18px;background-color:#0c343c;background-image:linear-gradient(100deg,#0d3b41,#0d3349),linear-gradient(100deg,#7ff0c8,#7dc0f066 55%,#8cc4ff);background-origin:border-box;background-clip:padding-box,border-box}
+.creme b,.contour span{flex:1;white-space:nowrap;font-weight:650}.contour span{font-weight:500}.marque b{white-space:nowrap}
+.tuile{flex:none;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;transition:transform .5s var(--ressort)}.creme .tuile{background:#07282e}.creme .tuile svg{width:27px;height:27px;fill:#7ff0c8;stroke:#7ff0c8;stroke-width:1.8;stroke-linejoin:round}.contour .tuile{background:#7ff0c81f;color:#9af0d6}.contour .tuile .pic{width:26px;height:26px}
+:is(.creme,.contour)>.pic{width:22px;height:22px;stroke-width:2.3;transition:transform .45s var(--ressort)}.contour>.pic{color:#9ccdf5}
+.creme::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,#ffffff8c 50%,transparent 62%);translate:-110% 0;pointer-events:none;animation:reflet 1.5s 1s var(--doux) both}@keyframes reflet{to{translate:110% 0}}
+:is(.creme,.contour):active{transform:scale(.975)}
+@media(hover:hover){:is(.creme,.contour):hover{transform:translateY(-3px)}.creme:hover{box-shadow:inset 0 1px #ffffffa6,0 26px 50px -18px #6fdccf}:is(.creme,.contour):hover>.pic{transform:translateX(5px)}:is(.creme,.contour):hover .tuile{transform:scale(1.07)}}
 @media(min-width:900px){.une{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 5vw;align-items:center;min-height:min(720px,calc(100svh - 86px));align-content:center}.retour{grid-column:1/-1}}
 .guide{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}.salon{aspect-ratio:4/3;border-radius:28px;overflow:hidden}.salon :is(svg,img){width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block}
 .bande{padding:clamp(44px,7vw,104px) max(18px,5vw)}.bande>h2{margin-bottom:26px;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.03em}
@@ -214,10 +221,10 @@ dialog::backdrop{background:rgb(4 28 33/.66);backdrop-filter:blur(8px)}.dlg{padd
 }
 @media(max-width:599px){
  .plan{padding-inline:12px}.branches{gap:12px 34px}.branche{padding:12px 9px;font-size:16px;border-radius:16px}.impair .branche:last-child{width:62%}.tige{padding:22px 18px 8px;border-radius:22px;margin-bottom:34px}.nuage{padding:20px 16px;border-radius:22px}.rameaux{width:100%}
- .haut{padding:6px 14px 6px 16px;gap:8px}.marque{gap:6px}.marque b{font-size:22px}.marque span{display:none}.logo{width:34px;height:34px}.discret,.haut .secours{font-size:15px}.discret{padding:8px 8px 8px 11px}.haut .secours{padding:8px 11px 8px 6px;gap:2px}.outils{padding:2px}.ruban{flex:1 0 132px}
+ .haut{padding:6px 14px 6px 16px;gap:8px}.marque{gap:6px}.marque b{font-size:22px}.marque span{display:none}.logo{width:34px;height:34px}.discret,.haut .secours{font-size:15px}.discret{padding:8px 8px 8px 11px}.haut .secours{padding:8px 11px 8px 7px;gap:4px}.secours .pic{width:20px;height:20px;padding:4px}.outils{padding:2px}.ruban{flex:1 0 132px}
  .une{padding:138px 18px 22px}.filaments{height:124px}.une h1{font-size:clamp(38px,12.6vw,60px)}.une .sous{font-size:clamp(18px,5.4vw,23px)}
  .piliers{margin:32px -8px 0}.piliers li{padding:0 2px}.piliers i{width:60px;height:60px;margin-bottom:9px}.piliers .pic{width:32px;height:32px;stroke-width:1.4}
- .lancer{gap:12px;margin-top:28px}.creme{gap:10px;padding:8px 14px 8px 9px}.contour{min-height:58px}
+ .lancer{gap:12px;margin-top:28px}.creme,.contour{gap:13px;padding:10px 15px 10px 10px}
  .verdict>.embleme{float:none;width:170px;margin:0 0 22px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.embleme path,.fils.neuf .r{stroke-dasharray:none}}
@@ -1067,7 +1074,7 @@ globalThis.IP = globalThis.IP || {};
     zone.innerHTML = `<div class="une sombre"><canvas class="filaments" aria-hidden="true"></canvas>
       <div class="texte"><h1 tabindex="-1">Intimité et vie affective <span>en EHPAD</span></h1><p class="sous">Un outil de réflexion et d'accompagnement pour les professionnels.</p></div>
       <div class="agir"><ul class="piliers">${piliers.map(([k, a, b]) => `<li><i>${P[k]}</i><b>${a}</b> <span>${esc(b)}</span></li>`).join("")}</ul>
-      <div class="lancer"><button type="button" class="creme" data-action="commencer">${P.lecture}<b>Commencer la réflexion</b>${P.droite}</button><button type="button" class="contour" data-action="entrainer">${P.livre}<span>M'entraîner sur un exemple</span></button></div></div>${IP.RETOUR ? `<a class="retour" href="${esc(IP.RETOUR)}"${/^https/.test(IP.RETOUR) ? ' target="_blank" rel="noopener"' : ""}>${P.gauche}Tous les outils</a>` : ""}</div>
+      <div class="lancer"><button type="button" class="creme" data-action="commencer"><i class="tuile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.800v12.400l10-6.200z"/></svg></i><b>Commencer la réflexion</b>${P.droite}</button><button type="button" class="contour" data-action="entrainer"><i class="tuile">${P.livre}</i><span>M'entraîner sur un exemple</span>${P.droite}</button></div></div>${IP.RETOUR ? `<a class="retour" href="${esc(IP.RETOUR)}"${/^https/.test(IP.RETOUR) ? ' target="_blank" rel="noopener"' : ""}>${P.gauche}Tous les outils</a>` : ""}</div>
       <div class="bande guide"><p>${"Comment respecter la liberté et la vie intime de chacun, tout en garantissant que personne ne subisse une situation qu'il ne souhaite pas ?".split(" ").map((x, i) => `<span style="--i:${i}">${x}</span>`).join(" ")}</p><div class="salon">${IP.VISUEL}</div></div>
       <div class="bande trois"><h2>Trois orientations possibles</h2><div class="regles">${Object.entries(IP.ORIENTATIONS).map(([k, o]) => `<div class="${k}">${embleme(k)}<h3>${o.nom}</h3><p>${esc(o.sens)}</p></div>`).join("")}</div></div>
       <div class="bande sit sombre" id="situations"><h2 tabindex="-1">S'entraîner sur des situations fictives</h2><p class="intro">Touchez une situation pour découvrir la réflexion complète.</p>
