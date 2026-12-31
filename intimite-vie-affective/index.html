@@ -19,7 +19,7 @@
 --gras:540;--doux:cubic-bezier(.2,.8,.2,1);--ressort:linear(0,.36 10%,.72 20%,.95 30%,1.04 40%,1.05 48%,1.02 62%,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-:root{--bas:0px}:root:has(.brouillon){--bas:22px}
+:root{--bas:0px}
 body{margin:0;padding-bottom:var(--bas);background:var(--fond);color:var(--encre);font:17px/1.5 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.12;margin:0;color:var(--titre);text-wrap:balance}
 h1{font-size:clamp(30px,5vw,58px);font-weight:var(--gras);letter-spacing:-.03em}
@@ -32,8 +32,8 @@ a{color:var(--action)}button{font:inherit;color:inherit;cursor:pointer;-webkit-t
 
 /* En-tête */
 .tete{position:sticky;top:0;z-index:5;view-transition-name:tete}
-/* Bandeau de statut : fixé en bas de l'écran, en tête de la version imprimée. */
-.brouillon{position:fixed;left:0;right:0;bottom:0;z-index:5;view-transition-name:brouillon;margin:0;max-width:none;background:#fff1cc;color:#3d2b00;font-size:12px;line-height:1.3;text-align:center;white-space:nowrap;padding:3px 8px}
+/* Statut : plus de bandeau à l'écran, mais il reste en tête de la version imprimée et du texte copié. */
+.brouillon{margin:0;max-width:none;background:#fff1cc;color:#3d2b00;font-size:12px;line-height:1.3;text-align:center;white-space:nowrap;padding:3px 8px}
 .haut{color-scheme:dark;background:var(--nuit);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(16px,3vw)}
 .tete::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,#3fc79f,#58a9e6);transform:scaleX(var(--avance,0));transform-origin:0 50%;transition:transform .9s var(--doux)}
 .marque{background:none;border:0;padding:4px 0;min-height:46px;text-align:left;display:flex;align-items:center;gap:9px}.marque b{font-size:25px;font-weight:650;letter-spacing:-.01em;line-height:1}.marque span{font-size:16px;margin-left:8px;padding-left:17px;border-left:1px solid #ffffff4d}
@@ -212,7 +212,7 @@ dialog::backdrop{background:rgb(4 28 33/.66);backdrop-filter:blur(8px)}.dlg{padd
 ::view-transition{pointer-events:none}
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
 ::view-transition-old(*){animation-duration:.16s}::view-transition-old(root){animation-duration:.14s}::view-transition-new(root){animation-duration:.34s;animation-delay:.1s;animation-fill-mode:both}html{background:var(--fond)}
-::view-transition-group(tete),::view-transition-group(barre),::view-transition-group(brouillon){z-index:3}
+::view-transition-group(tete),::view-transition-group(barre){z-index:3}
 ::view-transition-group(embleme){animation-duration:.8s}
 
 @media(min-width:900px){
@@ -251,7 +251,7 @@ dialog::backdrop{background:rgb(4 28 33/.66);backdrop-filter:blur(8px)}.dlg{padd
 }
 
 .brouillon .court{display:none}
-@media screen and (max-width:599px){.brouillon .court{display:inline}.brouillon .long{display:none}}
+@media screen{.brouillon{display:none}}
 @media print{.cond{grid-template-columns:84pt minmax(0,1fr);gap:4pt 10pt;padding:5pt 0}.cond li+li{margin-top:2pt!important}.corps section+section{margin-top:10pt}.pied p{max-width:none}.pied{margin-top:4pt;padding:5pt 0 0}.cond small{margin:0!important;display:inline}.cond small:first-of-type::before{content:"";display:block}.cond .inter::before{content:"  "}.cond li+li{margin-top:3pt}.gens,.ethique{padding:6pt 0 0}.corps h2{margin-bottom:7pt}.corps{gap:0}li::marker{color:#000}.tete,.brouillon{position:static}body{padding:0}h2,h3{break-after:avoid}.corps section>h2+*{break-before:avoid}.brouillon .court{display:none}.brouillon .long{display:inline}.brouillon{border:1.5pt solid #000;background:none;color:#000;font-size:11pt;margin:0 0 10pt}}
 
 /* Page d'entrée */
