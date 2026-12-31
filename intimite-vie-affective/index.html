@@ -19,7 +19,8 @@
 --gras:540;--doux:cubic-bezier(.2,.8,.2,1);--ressort:linear(0,.36 10%,.72 20%,.95 30%,1.04 40%,1.05 48%,1.02 62%,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--fond);color:var(--encre);font:17px/1.5 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip}
+:root{--bas:0px}:root:has(.brouillon){--bas:22px}
+body{margin:0;padding-bottom:var(--bas);background:var(--fond);color:var(--encre);font:17px/1.5 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.12;margin:0;color:var(--titre);text-wrap:balance}
 h1{font-size:clamp(30px,5vw,58px);font-weight:var(--gras);letter-spacing:-.03em}
 h2{font-size:clamp(23px,2.6vw,30px);font-weight:var(--gras);letter-spacing:-.018em}h3{font-size:18px;font-weight:700}
@@ -31,7 +32,8 @@ a{color:var(--action)}button{font:inherit;color:inherit;cursor:pointer;-webkit-t
 
 /* En-tête */
 .tete{position:sticky;top:0;z-index:5;view-transition-name:tete}
-.brouillon{margin:0;max-width:none;background:#fff1cc;color:#3d2b00;font-size:12px;line-height:1.3;text-align:center;white-space:nowrap;padding:3px 8px}
+/* Bandeau de statut : fixé en bas de l'écran, en tête de la version imprimée. */
+.brouillon{position:fixed;left:0;right:0;bottom:0;z-index:5;view-transition-name:brouillon;margin:0;max-width:none;background:#fff1cc;color:#3d2b00;font-size:12px;line-height:1.3;text-align:center;white-space:nowrap;padding:3px 8px}
 .haut{color-scheme:dark;background:var(--nuit);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(16px,3vw)}
 .tete::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,#3fc79f,#58a9e6);transform:scaleX(var(--avance,0));transform-origin:0 50%;transition:transform .9s var(--doux)}
 .marque{background:none;border:0;padding:4px 0;min-height:46px;text-align:left;display:flex;align-items:center;gap:9px}.marque b{font-size:25px;font-weight:650;letter-spacing:-.01em;line-height:1}.marque span{font-size:16px;margin-left:8px;padding-left:17px;border-left:1px solid #ffffff4d}
@@ -166,7 +168,7 @@ a.vide{display:inline-flex;align-items:center;text-decoration:none}
 .issue{border-radius:30px;padding:clamp(22px,4vw,40px);width:min(760px,100%);display:grid;gap:14px;justify-items:start;background-image:radial-gradient(110% 130% at 0 100%,#126055 0,transparent 55%),radial-gradient(110% 130% at 100% 0,#124e74 0,transparent 55%);box-shadow:0 30px 70px -36px light-dark(#08343a,#000)}
 .issue h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;font-weight:var(--gras)}.issue h3{margin-top:10px}.issue p{font-size:18px}.issue .puce{background:#ffffff14;border-color:#ffffff4d}.issue .embleme{margin-bottom:4px}
 .suite{background:var(--fond);border-radius:14px;margin-top:20px!important;padding:8px 14px;color:var(--second);text-align:center}
-.cote{padding:34px 26px;border-left:1px solid var(--trait);background:var(--fond)}.cote>div{position:sticky;top:118px}.cote h2{font-size:20px;font-weight:700;letter-spacing:0}
+.cote{padding:34px 26px;border-left:1px solid var(--trait);background:var(--fond)}.cote>div{position:sticky;top:98px}.cote h2{font-size:20px;font-weight:700;letter-spacing:0}
 .etapes{list-style:none;padding:0;margin:18px 0 0;counter-reset:e}.etapes li{margin:0;padding:10px 0 10px 46px;position:relative;line-height:1.3;color:var(--second);counter-increment:e}
 .etapes li::before{content:counter(e);position:absolute;left:0;top:6px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--trait);background:var(--fond);display:grid;place-items:center;font-size:15px;z-index:1}
 .etapes li:not(:last-child)::after{content:"";position:absolute;left:14px;top:34px;bottom:-8px;width:2px;background:var(--trait)}.etapes .fait:not(:last-child)::after,.etapes .passe:not(:last-child)::after{background:linear-gradient(var(--fil1),var(--fil2))}
@@ -210,7 +212,7 @@ dialog::backdrop{background:rgb(4 28 33/.66);backdrop-filter:blur(8px)}.dlg{padd
 ::view-transition{pointer-events:none}
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,.9,.25,1)}
 ::view-transition-old(*){animation-duration:.16s}::view-transition-old(root){animation-duration:.14s}::view-transition-new(root){animation-duration:.34s;animation-delay:.1s;animation-fill-mode:both}html{background:var(--fond)}
-::view-transition-group(tete),::view-transition-group(barre){z-index:3}
+::view-transition-group(tete),::view-transition-group(barre),::view-transition-group(brouillon){z-index:3}
 ::view-transition-group(embleme){animation-duration:.8s}
 
 @media(min-width:900px){
@@ -222,7 +224,7 @@ dialog::backdrop{background:rgb(4 28 33/.66);backdrop-filter:blur(8px)}.dlg{padd
  .guide{grid-template-columns:minmax(0,1fr)}
  .regles>div,.regles>div:first-child{border-left:0;padding:26px 0;display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:20px;align-items:start}.regles>div+div{border-top:1px solid var(--trait)}.regles .embleme{grid-row:1/3;width:120px;margin:2px 0 0}
  .atelier{display:block}.cote{display:none}
- .barre{display:block;position:sticky;bottom:0;z-index:4;background:var(--carte);border-top:1px solid var(--trait);padding:0 16px;max-height:70vh;overflow:auto;view-transition-name:barre}.barre summary{min-height:52px;padding:14px 0;cursor:pointer;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.barre summary b{color:var(--action);margin-right:6px}.barre .etapes{margin:0 0 14px}
+ .barre{display:block;position:sticky;bottom:var(--bas);z-index:4;background:var(--carte);border-top:1px solid var(--trait);padding:0 16px;max-height:70vh;overflow:auto;view-transition-name:barre}.barre summary{min-height:52px;padding:14px 0;cursor:pointer;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.barre summary b{color:var(--action);margin-right:6px}.barre .etapes{margin:0 0 14px}
  .cond{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:599px){
@@ -250,7 +252,7 @@ dialog::backdrop{background:rgb(4 28 33/.66);backdrop-filter:blur(8px)}.dlg{padd
 
 .brouillon .court{display:none}
 @media screen and (max-width:599px){.brouillon .court{display:inline}.brouillon .long{display:none}}
-@media print{.cond{grid-template-columns:84pt minmax(0,1fr);gap:4pt 10pt;padding:5pt 0}.cond li+li{margin-top:2pt!important}.corps section+section{margin-top:10pt}.pied p{max-width:none}.pied{margin-top:4pt;padding:5pt 0 0}.cond small{margin:0!important;display:inline}.cond small:first-of-type::before{content:"";display:block}.cond .inter::before{content:"  "}.cond li+li{margin-top:3pt}.gens,.ethique{padding:6pt 0 0}.corps h2{margin-bottom:7pt}.corps{gap:0}li::marker{color:#000}.tete{position:static}h2,h3{break-after:avoid}.corps section>h2+*{break-before:avoid}.brouillon .court{display:none}.brouillon .long{display:inline}.brouillon{border:1.5pt solid #000;background:none;color:#000;font-size:11pt;margin:0 0 10pt}}
+@media print{.cond{grid-template-columns:84pt minmax(0,1fr);gap:4pt 10pt;padding:5pt 0}.cond li+li{margin-top:2pt!important}.corps section+section{margin-top:10pt}.pied p{max-width:none}.pied{margin-top:4pt;padding:5pt 0 0}.cond small{margin:0!important;display:inline}.cond small:first-of-type::before{content:"";display:block}.cond .inter::before{content:"  "}.cond li+li{margin-top:3pt}.gens,.ethique{padding:6pt 0 0}.corps h2{margin-bottom:7pt}.corps{gap:0}li::marker{color:#000}.tete,.brouillon{position:static}body{padding:0}h2,h3{break-after:avoid}.corps section>h2+*{break-before:avoid}.brouillon .court{display:none}.brouillon .long{display:inline}.brouillon{border:1.5pt solid #000;background:none;color:#000;font-size:11pt;margin:0 0 10pt}}
 
 /* Page d'entrée */
 html.ferme{overflow:hidden}
@@ -312,6 +314,8 @@ html.ferme{overflow:hidden}
   <p>Elle sort de l'outil. Elle relève alors du secret professionnel et des règles de votre établissement. Gardez-la dans un espace protégé. En cas de doute, demandez au délégué à la protection des données.</p>
   <h3>La consultation en ligne</h3>
   <p>Comme pour tout site, l'hébergeur reçoit des données techniques, dont l'adresse IP, pour afficher la page. L'outil ne lui envoie ni vos réponses, ni vos notes. Les liens des références ouvrent des sites extérieurs, qui ont leurs propres règles.</p>
+  <h3>Éditeur et contact</h3>
+  <p>Guillaume Blanchevoy, <a href="mailto:appli.psymulation@gmail.com">appli.psymulation@gmail.com</a></p>
   <div class="rang"><button type="button" class="plein" data-ferme>Fermer</button></div>
 </div></dialog>
 
