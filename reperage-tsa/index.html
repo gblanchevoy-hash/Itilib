@@ -161,7 +161,7 @@ IP.menu = (retour, nom) => `<button type="button" class="marque menu" aria-expan
 <script>
 /* REPÉRAGE TSA APRÈS 65 ANS : questions, repères et règles. Séparé de l'affichage.
    r : numéro de la phrase dans le RAADS-14 Screen (Eriksson, Andersen et Bejerot, 2013, CC BY 2.0). inv : phrase inversée.
-   c : phrase adaptée du CAT-Q (Hull et al., 2019, CC BY 4.0). Le reste est écrit pour cet outil, sans validation. */
+   c : phrase adaptée du CAT-Q (Hull et al., 2019, CC BY 4.0), avec sa sous-échelle d'origine. Le reste est écrit pour cet outil, sans validation. */
 globalThis.TSA = globalThis.TSA || {};
 {
   const T = TSA;
@@ -184,11 +184,11 @@ globalThis.TSA = globalThis.TSA || {};
       { id: "a8", r: 3, t: "Il vous est très difficile de travailler ou de fonctionner en groupe.", aide: "Par exemple : au travail, dans une association, en famille, à table avec d'autres résidents." },
       { id: "a9", r: 8, t: "Se faire des amis et fréquenter du monde est un mystère pour vous." } ] },
     { id: "masking", nom: "Masking", bref: "Les efforts pour paraître comme les autres", items: [
-      { id: "m1", c: true, t: "Vous préparez à l'avance des phrases ou des sujets de conversation." },
-      { id: "m2", c: true, t: "Vous observez ou imitez les autres pour savoir comment vous comporter." },
-      { id: "m3", c: true, t: "Vous surveillez votre visage ou votre corps pour paraître à l'aise." },
-      { id: "m4", c: true, t: "En société, vous avez l'impression de jouer un rôle." },
-      { id: "m5", c: true, t: "Vous devez vous forcer pour être avec les autres.", aide: "Demandez aussi ce qu'il en était au travail ou dans la vie de couple. Ces efforts peuvent s'être arrêtés avec la retraite." } ] },
+      { id: "m1", c: "compensation", t: "Vous préparez à l'avance des phrases ou des sujets de conversation." },
+      { id: "m2", c: "compensation", t: "Vous observez ou imitez les autres pour savoir comment vous comporter." },
+      { id: "m3", c: "masking", t: "Vous surveillez votre visage ou votre corps pour paraître à l'aise." },
+      { id: "m4", c: "assimilation", t: "En société, vous avez l'impression de jouer un rôle." },
+      { id: "m5", c: "assimilation", t: "Vous devez vous forcer pour être avec les autres.", aide: "Demandez aussi ce qu'il en était au travail ou dans la vie de couple. Ces efforts peuvent s'être arrêtés avec la retraite." } ] },
     { id: "immuabilite", nom: "Immuabilité", bref: "Les habitudes, les détails, les passions", items: [
       { id: "i1", r: 14, t: "Vous êtes extrêmement contrarié quand votre façon habituelle de faire est changée brusquement.", aide: "Par exemple : un repas décalé, un soignant remplacé, une entrée en établissement." },
       { id: "i2", r: 12, t: "Vous vous attachez aux détails plutôt qu'à l'idée d'ensemble." },
@@ -428,7 +428,7 @@ TSA.compteRendu = (e) => {
   b.push({ h: "Pour la suite" }, ...r.suites.map((t) => ({ t, x: 12, puce: true })));
   b.push({ h: "Contexte" }, { t: `Renseigné par : ${choix(q("source"), e.source).join(", ").toLowerCase() || "non précisé"}. Trouble cognitif connu : ${(choix(q("cognition"), e.cognition)[0] || "non précisé").toLowerCase()}. Impression clinique : ${(choix(T.IMPRESSION, e.impression)[0] || "non précisée").toLowerCase()}.` });
   for (const [t, d, k] of [["Dans son histoire", T.VIE, "vie"], ["Observé pendant l'entretien", T.VU, "vu"], ["Autres explications à examiner", T.AUTRES, "autres"]]) b.push({ t: `${t} :`, g: true, apres: 1 }, { t: choix(d, e[k]).join(" ; ") || "Rien de noté.", apres: 6 });
-  b.push({ h: "Réponses" }); for (const a of T.AXES) { b.push({ t: a.nom, g: true, bloc: true, reserve: 30, apres: 1 }); for (const i of a.items) b.push({ t: `${i.t} ${T.REPONSES.find((x) => x.v === e.rep[i.id])?.c ?? "Non évalué"}${i.r ? ` (RAADS-14, n° ${i.r}${i.inv ? ", phrase inversée : oui = à l'aise" : ""})` : ""}`, x: 12, puce: true, c: 9.5, apres: 2 }); }
+  b.push({ h: "Réponses" }, { t: "L'origine de chaque phrase est indiquée entre parenthèses. Seules celles du RAADS-14 comptent dans le score. Celles du CAT-Q, une échelle sur les efforts pour masquer ses difficultés, sont adaptées et reprises sans score.", c: 9.5, coul: [70, 97, 106], apres: 6 }); for (const a of T.AXES) { b.push({ t: a.nom, g: true, bloc: true, reserve: 30, apres: 1 }); for (const i of a.items) b.push({ t: `${i.t} ${T.REPONSES.find((x) => x.v === e.rep[i.id])?.c ?? "Non évalué"}${i.r ? ` (RAADS-14, n° ${i.r}${i.inv ? ", phrase inversée : oui = à l'aise" : ""})` : i.c ? ` (adapté du CAT-Q, ${i.c})` : " (question Itilib, sans score)"}`, x: 12, puce: true, c: 9.5, apres: 2 }); }
   b.push({ h: "Limites" }, ...T.LIMITES.map((t) => ({ t, x: 12, puce: true, c: 9.5 })), { h: "Sources" }, ...T.SOURCES.map((s) => ({ t: `${s.t} ${s.u}`, x: 12, puce: true, c: 9 })));
   return b;
 };
