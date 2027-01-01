@@ -146,7 +146,7 @@ a.vide{display:inline-flex;align-items:center;text-decoration:none}
 .tige::before{content:"";position:absolute;width:380px;height:380px;left:var(--mx,50%);top:var(--my,120%);translate:-50% -50%;background:radial-gradient(closest-side,#9be8d82e,transparent);pointer-events:none;opacity:var(--l,0);transition:opacity .4s}
 .tige>*{position:relative}.tige h1{color:#fff;font-size:clamp(25px,3.5vw,38px);line-height:1.1;font-weight:var(--gras)}
 .qui{color:#d2ebe8;margin:0 auto 8px;font-weight:700;display:inline-flex;align-items:center;gap:9px}.qui::before{content:"";width:11px;height:11px;border-radius:50%;background:#d2ebe8}.p1 .qui::before{background:#6fdcba}.p2 .qui::before{background:#7dc0f0}
-.tige h1+.pq{margin-top:4px}.pq{background:none;border:0;min-height:44px;color:#d2ebe8;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.tige p:not(.qui){padding:2px 0 14px;text-align:left}
+.tige .rappel::before{display:none}.tige .rappel{display:block;text-wrap:balance;margin:10px auto 2px;max-width:46ch;padding:0;font-size:17px;font-weight:400;line-height:1.4;color:#d2ebe8;text-align:center}.tige h1+.pq{margin-top:4px}.pq{background:none;border:0;min-height:44px;color:#d2ebe8;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.tige p:not(.qui){padding:2px 0 14px;text-align:left}
 .branches{--mode:tronc;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 84px}
 .niv-o:last-child{padding-bottom:0}
 .branche{position:relative;background:var(--carte);border:1.5px solid var(--trait);border-radius:18px;padding:16px 18px;min-height:78px;line-height:1.26;text-align:center;display:grid;align-content:center;gap:3px;transition:transform .45s var(--ressort),border-color .2s,box-shadow .3s;animation:pousse .55s calc(.1s + var(--i,0)*45ms) var(--doux) both}
@@ -457,7 +457,7 @@ globalThis.IP = globalThis.IP || {};
       pourquoi: "Le type d'aide oriente les premiers gestes et les personnes à appeler." },
 
     /* ---------- 1. LES FAITS ---------- */
-    { id: "T1", etape: 1, titre: "Que s'est-il passé, concrètement ?", bref: "Les faits",
+    { id: "T1", etape: 1, titre: "Que s'est-il passé, concrètement ?", bref: "Les faits", rappel: "Mes convictions personnelles orientent-elles déjà mon regard ?",
       options: [
         { v: "paroles", l: "Des paroles" }, { v: "gestes", l: "Des gestes, sans contact" }, { v: "nudite", l: "Une nudité ou un déshabillage" },
         { v: "soi", l: "Un geste intime sur soi", d: "Masturbation, par exemple" },
@@ -769,11 +769,11 @@ globalThis.IP = globalThis.IP || {};
     a(2, s("soi_prive"), "Laisser à la personne son intimité. Frapper, attendre la réponse, refermer la porte si besoin.", "Toute l'équipe", "Ce geste relève de sa vie privée."),
     a(2, tous(PAIRE2, non(q("PA1v", "refus")), non(q("PA2v", "refus")), non(q("PV1v", "refus")), non(q("PV2v", "refus"))), "Continuer à favoriser les moments que chacune semble apprécier : repas, promenade, conversation, tendresse souhaitée.", "Toute l'équipe", "Une incertitude ne justifie pas de couper le lien."),
     a(2, s("soi_expose"), "Proposer avec tact un lieu privé, sans remarque ni reproche.", "Professionnel présent", "La personne n'avait pas d'intimité à ce moment."),
-    a(2, tous(s("reciproque"), SEXUEL), "Proposer, si elles le souhaitent, une information sur la santé sexuelle et un interlocuteur de confiance.", "Infirmier ou médecin", "La relation a une dimension sexuelle."),
+    a(2, tous(s("reciproque", "desir", "clarifier"), SEXUEL), "Proposer, si elles le souhaitent, un échange confidentiel sur la santé sexuelle, dont la prévention des infections sexuellement transmissibles.", "Infirmier ou médecin", "La relation a une dimension sexuelle."),
     a(2, tous(q("G1", "proches"), o("o1", "o2")), "Écouter les proches sans leur donner de détails intimes. Leur avis ne remplace pas le choix de la personne.", "IDEC ou psychologue", "La situation interroge surtout les proches."),
     /* 3. Écouter et accompagner */
     a(3, PAIRE2, "Recueillir les souhaits de chacune séparément, au calme, à plusieurs moments de la journée.", "Soignant référent ou psychologue", "Chacune doit pouvoir dire ce qu'elle souhaite, et en changer."),
-    a(3, s("desir"), "Repérer comment chacune va avant et après ces moments : apaisée, joyeuse, agitée, en retrait. Le faire sans surveiller leur intimité.", "Équipe proche", "Son bien-être est un élément essentiel de la réflexion."),
+    a(3, s("desir"), "Repérer comment chacune va avant et après ces moments : apaisée, joyeuse, agitée, en retrait. Noter aussi un changement de sommeil ou d'appétit. Le faire sans surveiller leur intimité.", "Équipe proche", "Son bien-être est un élément essentiel de la réflexion."),
     a(3, p("e", "aide", "difficile", "nsp"), "Adapter la communication : phrases courtes, images, gestes, temps de réponse. Noter comment la personne dit oui, non et stop.", "Équipe, psychologue ou orthophoniste", "Une personne a besoin d'aide pour s'exprimer."),
     a(3, p("c", "partie", "non", "nsp"), "Observer ce que la personne comprend de cette situation, quand elle est reposée et avec quelqu'un qu'elle connaît.", "Psychologue et équipe", "Sa compréhension varie ou reste inconnue."),
     a(3, un(p("c", "confusion"), q("D3", "confusion")), "Nommer simplement qui est là, sans contredire brutalement. Accueillir l'émotion, parler de la personne qui lui manque.", "Toute l'équipe", "Une personne semble en prendre une autre pour un proche."),
@@ -801,6 +801,7 @@ globalThis.IP = globalThis.IP || {};
     /* 5. Lieu et organisation */
     a(5, un(s("reciproque", "soi_prive"), q("FA", "interruptions")), "Garantir des moments sans passage : pancarte « Ne pas déranger », horaires de soins connus et respectés.", "IDEC et équipe", "L'intimité dépend aussi de notre organisation."),
     a(5, un(tous(q("T2", "partage"), o("o1", "o2")), q("FA", "espace"), tous(s("reciproque"), q("T2", "collectif"))), "Rendre possible un espace intime : temps seul dans la chambre, salon privé, changement de chambre si la personne le souhaite.", "Direction et IDEC", "Le lieu n'offre pas assez d'intimité."),
+    a(5, tous(s("reciproque", "desir", "clarifier"), SEXUEL), "Si l'une risque de tomber, adapter le lieu avec elles : lit abaissé, lits rapprochés ou lit double, passage dégagé, sonnette à portée.", "Infirmier, ergothérapeute ou équipe", "Une intimité sûre se prépare, sans l'empêcher."),
     a(5, s("autres"), "Organiser les lieux et les moments pour que chacun ait sa tranquillité, sans viser ces personnes.", "IDEC et animation", "D'autres résidents sont gênés."),
     a(5, un(q("FA", "soins"), tous(q("T2", "soin"), s("pro_cadre", "pro_contrainte", "soi_expose"))), "Revoir la toilette et les soins intimes : expliquer chaque geste, couvrir le corps, laisser faire la personne, changer d'horaire ou d'intervenant.", "Équipe soignante", "La situation est liée à un soin."),
     a(5, q("FA", "reperes"), "Redonner des repères : noms sur les portes, lieux calmes, mêmes visages.", "Équipe et animation", "Le lieu peut désorienter ou exposer."),
@@ -863,6 +864,7 @@ globalThis.IP = globalThis.IP || {};
     { id: "331", type: "Droit", titre: "Code de l'action sociale et des familles, art. L. 331-8-1 ; décret du 21 décembre 2016", url: "https://www.legifrance.gouv.fr/jorf/id/JORFARTI000033670894", apport: "Information des autorités administratives par l'établissement, sans délai, en cas d'événement grave.", si: o("o3") },
     { id: "travail", type: "Droit", titre: "Code du travail, art. L. 4121-1", url: "https://code.travail.gouv.fr/code-du-travail/l4121-1", apport: "L'employeur protège la santé physique et mentale des travailleurs. Le secteur public hospitalier a aussi ses propres règles.", si: q("T5", "pro") },
     { id: "3133", type: "Contact", titre: "3133, numéro national contre les maltraitances", url: "https://solidarites.gouv.fr/3133-maltraitances", apport: "Gratuit, tous les jours de 9 h à 20 h, même en cas de doute. Remplace le 3977 depuis le 1er mars 2026.", si: o("o3") },
+    { id: "laffite", type: "Étude", titre: "Laffite, Nabti et Schwald, 2023, La sexualité en unité cognitive et comportementale, Soins gérontologie (doi 10.1016/j.sger.2023.09.010)", url: "https://www.agevillagepro.com/media/library/documents/sfgg2.pdf", apport: "Arbre décisionnel de l'hôpital Émile-Roux (AP-HP), antérieur à cet outil : convictions des soignants, consentement, effets sur la santé, lieu adapté. Il a inspiré les propositions sur les chutes, le sommeil et l'appétit.", si: tous(SEXUEL, s("reciproque", "desir", "clarifier", "conclure", "inconfort")) },
     { id: "degiorgi", type: "Étude", titre: "De Giorgi et Series, 2016, revue de littérature", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4980403", apport: "Douleur, inconfort ou confusion peuvent ressembler à un comportement sexuel. Un début brutal appelle une recherche médicale.", si: un(q("T3", "nouveau"), q("FA", "aigu", "douleur", "peau", "urinaire", "traitement"), s("soi_mal")) },
     { id: "lane", type: "Étude", titre: "Lane et al., 2025, revue systématique", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12396162", apport: "Essayer d'abord les réponses non médicamenteuses. Preuves faibles, presque uniquement des cas cliniques.", si: un(s("pro_cadre", "pro_contrainte", "soi_expose"), q("FA", "desinhibition")) },
     { id: "esmail", type: "Étude", titre: "Esmail et Concannon, 2022, revue systématique", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8857692", apport: "La capacité à consentir varie selon le moment et la situation. Un score cognitif ne suffit pas.", si: un(PAIRE2, s("reciproque")) },
@@ -1157,7 +1159,7 @@ globalThis.IP = globalThis.IP || {};
   }
   /* Première personne en vert, seconde en bleu. */
   const cote = (q) => (/^P[AV]1/.test(q.id) ? "p1" : /^P[AV]2/.test(q.id) ? "p2" : "");
-  const tige = (q, r) => `<div class="tige sombre ${cote(q)}">${q.personne ? `<p class="qui">${esc(M.personne(q, r))}</p>` : q.restriction ? '<p class="qui">Examiner la mesure envisagée</p>' : ""}<h1 tabindex="-1">${esc(q.titre)}</h1><button type="button" class="pq" data-action="pourquoi" aria-expanded="false" aria-controls="pourquoi">Pourquoi cette question ?</button><p id="pourquoi" hidden>${esc(q.pourquoi)}</p></div>`;
+  const tige = (q, r) => `<div class="tige sombre ${cote(q)}">${q.personne ? `<p class="qui">${esc(M.personne(q, r))}</p>` : q.restriction ? '<p class="qui">Examiner la mesure envisagée</p>' : ""}<h1 tabindex="-1">${esc(q.titre)}</h1>${q.rappel ? `<p class="qui rappel">${esc(q.rappel)}</p>` : ""}<button type="button" class="pq" data-action="pourquoi" aria-expanded="false" aria-controls="pourquoi">Pourquoi cette question ?</button><p id="pourquoi" hidden>${esc(q.pourquoi)}</p></div>`;
   function noeudOuvert(q, r) {
     const choisi = M.liste(r[q.id]);
     if (q.plusieurs) {
