@@ -103,6 +103,13 @@ dialog::backdrop{background:rgb(4 28 33/.66);backdrop-filter:blur(8px)}.dlg{padd
 @media print{.tete,.brouillon,.rang,#d-effacer{display:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* Renvois aux sources */
+.ref{display:inline-grid;place-items:center;position:relative;min-width:25px;height:25px;margin:0 3px 0 1px;padding:0 6px;border:1px solid color-mix(in oklab,var(--action) 55%,transparent);border-radius:99px;background:color-mix(in oklab,var(--action) 12%,transparent);color:var(--action);font-size:14px;font-weight:700;line-height:1;vertical-align:2px}.ref::after{content:"";position:absolute;inset:-9px -3px}.ref.itl{border-style:dashed;font-weight:500;background:none}.agir .ref{color:#fff;border-color:#ffffff80}
+.pourquoi{align-self:flex-start;min-height:44px;margin:2px 0 -14px;padding:0;border:0;background:none;color:#d2ebe8;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+#d-source h2{outline:0;margin-bottom:12px}.fiches{list-style:none;padding:0;margin:14px 0}.fiches li{margin:0;padding:14px 0;border-top:1px solid var(--trait)}.bande .fiches p,.fiches p{font-size:17px}.fiches .apport,.bande .fiches .apport{margin:5px 0 3px;color:var(--second);font-size:16px}.fiches a{display:inline-flex;align-items:center;min-height:36px;overflow-wrap:anywhere}
+.groupes{display:grid;gap:10px 48px;margin:10px 0 8px}@media(min-width:900px){.groupes{grid-template-columns:repeat(3,minmax(0,1fr))}}.propre{padding:18px 20px;border-radius:24px;border:1.5px dashed var(--trait);margin-bottom:26px;max-width:800px}.sansmarge{margin:0 0 14px}
+.pourquoi.clair{color:var(--action);margin:14px 0 0}
+
 /* Page d'entrée */
 html.ferme{overflow:hidden}
 #porte{color-scheme:dark;position:fixed;inset:0;z-index:20;overflow:auto;display:grid;background-color:#082a30;background-image:radial-gradient(90% 90% at 0 100%,#0f5a55 0,transparent 60%),radial-gradient(80% 80% at 100% 0,#0d4566 0,transparent 65%);color:#fff;padding:24px 18px}
@@ -128,6 +135,7 @@ html.ferme{overflow:hidden}
 <div class="tete"><header class="haut"><button type="button" class="marque menu" aria-expanded="false" aria-controls="panneau-menu"><i><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="29" cy="8" r="6.6" fill="#ff9f1a"/><path fill="#3fc9bd" d="M12.500 9C21.500 12 27.500 19 26 31 17.500 27 12 20 12.500 9Z"/><path fill="#7fe0bf" d="M45 14.500C46 29 40 40 28.500 47 25.500 32.500 32 19.500 45 14.500Z"/><path fill="#35b9b1" d="M3 23.500C14.500 24.500 23 31 25.500 45.500 13 43 4 35 3 23.500Z"/></svg><b>Menu</b><svg class="fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></i><span>Repérage TSA après 65 ans</span></button><div class="panneau-menu" id="panneau-menu" role="group" aria-label="Revenir à" hidden><button type="button" data-action="accueil" data-a="accueil"><svg viewBox="-16 -31 32 34" aria-hidden="true"><path fill="#ff9f1a" d="M0 0C-10.100 -5.600 -11.800 -20.200 0 -28 11.800 -20.200 10.100 -5.600 0 0Z" transform="rotate(38 0 -14)"/></svg><span><b>Accueil de l'outil</b><small>Repérage TSA après 65 ans</small></span></button><a class="vers-itilib" href="../index.html#acces"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="29" cy="8" r="6.6" fill="#ff9f1a"/><path fill="#3fc9bd" d="M12.500 9C21.500 12 27.500 19 26 31 17.500 27 12 20 12.500 9Z"/><path fill="#7fe0bf" d="M45 14.500C46 29 40 40 28.500 47 25.500 32.500 32 19.500 45 14.500Z"/><path fill="#35b9b1" d="M3 23.500C14.500 24.500 23 31 25.500 45.500 13 43 4 35 3 23.500Z"/></svg><span><b>Menu Itilib</b><small>Tous les outils</small></span></a></div></header></div>
 <div id="annonce" class="annonce" role="status" aria-live="polite"></div><main id="contenu" tabindex="-1"></main>
 <dialog id="d-effacer" aria-labelledby="t-e"><div class="dlg"><h2 id="t-e">Commencer un nouvel entretien ?</h2><p>Toutes les réponses seront effacées. Téléchargez d'abord le compte rendu si vous voulez le garder.</p><div class="rang"><button type="button" class="plein" data-a="effacer">Effacer et recommencer</button><button type="button" class="vide" data-ferme>Annuler</button></div></div></dialog>
+<dialog id="d-source" aria-labelledby="t-s"><div class="dlg"><h2 id="t-s" tabindex="-1">Source</h2><div class="corps-s"></div><div class="rang"><button type="button" class="plein" data-ferme>Fermer</button></div></div></dialog>
 <dialog id="d-quitter" aria-labelledby="t-q"><div class="dlg"><h2 id="t-q">Revenir au menu Itilib ?</h2><p>L'entretien en cours sera effacé, car rien n'est enregistré.</p><div class="rang"><button type="button" class="plein" data-ferme>Rester ici</button><a class="vide" id="quitter" href="#">Revenir au menu</a></div></div></dialog>
 <script>
 /* IDENTITÉ ITILIB, commune au site et aux outils. Pictogrammes : Lucide (licence ISC), sauf la tête et le logo, dessinés pour Itilib. */
@@ -192,20 +200,22 @@ globalThis.TSA = globalThis.TSA || {};
     { id: "immuabilite", nom: "Immuabilité", bref: "Les habitudes, les détails, les passions", items: [
       { id: "i1", r: 14, t: "Vous êtes extrêmement contrarié quand votre façon habituelle de faire est changée brusquement.", aide: "Par exemple : un repas décalé, un soignant remplacé, une entrée en établissement." },
       { id: "i2", r: 12, t: "Vous vous attachez aux détails plutôt qu'à l'idée d'ensemble." },
-      { id: "i3", t: "Vous faites chaque jour les mêmes choses dans le même ordre, et en changer vous est pénible." },
-      { id: "i4", t: "Un sujet ou une activité vous passionne au point d'y consacrer beaucoup de temps, plus que la plupart des gens." } ] },
+      { id: "i3", p: "L'attachement aux routines et l'intolérance au changement font partie des critères du TSA.", src: ["has", "garland"], t: "Vous faites chaque jour les mêmes choses dans le même ordre, et en changer vous est pénible." },
+      { id: "i4", p: "Les centres d'intérêt restreints font partie des signes d'appel chez l'adulte.", src: ["garland", "gm"], t: "Un sujet ou une activité vous passionne au point d'y consacrer beaucoup de temps, plus que la plupart des gens." } ] },
     { id: "autoregulation", nom: "Autorégulation", bref: "Retrouver son calme quand c'est trop", items: [
-      { id: "g1", t: "Vous faites des gestes répétés qui vous apaisent : vous balancer, frotter, tapoter, marcher de long en large.", aide: "À distinguer d'un tremblement, ou d'une agitation récente." },
-      { id: "g2", t: "Quand c'est trop, vous explosez, ou au contraire vous ne pouvez plus parler ni réagir." },
-      { id: "g3", t: "Après un moment avec du monde, il vous faut beaucoup de temps seul pour récupérer." },
-      { id: "g4", t: "Vous repérez tard que vous avez faim, mal, ou que vous êtes fatigué." } ] },
+      { id: "g1", p: "Des adultes autistes décrivent ces gestes comme un moyen de se réguler.", src: ["kapp"], t: "Vous faites des gestes répétés qui vous apaisent : vous balancer, frotter, tapoter, marcher de long en large.", aide: "À distinguer d'un tremblement, ou d'une agitation récente." },
+      { id: "g2", p: "Une étude décrit la crise chez 32 adultes. Le blocage, avec difficulté à parler, est décrit dans une autre étude, chez huit jeunes de 8 à 18 ans.", src: ["lewis", "phung"], t: "Quand c'est trop, vous explosez, ou au contraire vous ne pouvez plus parler ni réagir." },
+      { id: "g3", p: "Des adultes autistes expliquent avoir besoin de temps seuls pour récupérer après une surcharge.", src: ["neville"], t: "Après un moment avec du monde, il vous faut beaucoup de temps seul pour récupérer." },
+      { id: "g4", p: "Des adultes qui se disent autistes racontent percevoir mal la faim, la soif ou la douleur. Ces témoignages viennent d'un forum.", src: ["trevisan"], t: "Vous repérez tard que vous avez faim, soif ou mal." } ] },
     { id: "sensorialite", nom: "Sensorialité", bref: "Les sons, les matières, la lumière", items: [
       { id: "s1", r: 2, t: "Certaines matières ordinaires, qui ne gênent pas les autres, vous sont très désagréables sur la peau." },
       { id: "s2", r: 7, t: "Quand trop de sensations vous submergent, vous devez vous isoler pour les faire cesser." },
       { id: "s3", r: 10, t: "Il vous arrive de devoir vous boucher les oreilles face à des bruits douloureux.", aide: "Par exemple : un aspirateur, ou des gens qui parlent trop ou trop fort. Pensez aussi à un appareil auditif mal réglé." },
-      { id: "s4", t: "La lumière, certaines odeurs ou certains goûts vous sont difficiles à supporter." } ] },
+      { id: "s4", p: "Des adultes autistes décrivent une gêne face à la lumière, aux odeurs et aux goûts.", src: ["maclennan"], t: "La lumière, certaines odeurs ou certains goûts vous sont difficiles à supporter." } ] },
   ];
-  T.ITEMS = T.AXES.flatMap((a) => a.items.map((i) => ({ ...i, axe: a.id })));
+  /* Origine des phrases reprises d'une échelle publiée : toujours la même forme. */
+  const origine = (i) => (i.r ? { p: `Phrase n° ${i.r} du RAADS-14 Screen, traduite par Itilib. Elle compte dans le score.`, src: ["raads"] } : i.c ? { p: `Phrase adaptée du CAT-Q, sous-échelle « ${i.c} ». Elle ne compte pas dans le score.`, src: ["catq"] } : {});
+  T.ITEMS = T.AXES.flatMap((a) => a.items.map((i) => ({ ...i, ...origine(i), axe: a.id })));
   /* Sous-échelles publiées du RAADS-14. */
   T.SOUS = [{ nom: "Compréhension d'autrui", n: [1, 4, 9, 11, 12, 13, 14], max: 21 }, { nom: "Anxiété sociale", n: [3, 5, 6, 8], max: 12 }, { nom: "Réactivité sensorielle", n: [2, 7, 10], max: 9 }];
   T.SEUIL = 14;
@@ -215,23 +225,23 @@ globalThis.TSA = globalThis.TSA || {};
     { id: "moment", titre: "Est-ce le bon moment ?", aide: "Confusion récente, douleur, crise ou idées suicidaires passent avant ce repérage.", options: [{ v: "ok", l: "Oui, la personne est disponible" }, { v: "aigu", l: "Non, urgence ou changement brutal" }] },
     { id: "cognition", titre: "Un trouble de la mémoire ou de la pensée est-il connu ?", aide: "Il rend les souvenirs de jeunesse fragiles. L'avis d'un proche devient alors précieux.", options: [{ v: "non", l: "Non" }, { v: "oui", l: "Oui, ou suspecté" }, { v: "nsp", l: "Je ne sais pas" }] },
   ];
-  T.VIE = { id: "vie", titre: "Dans son histoire, que retrouve-t-on ?", aide: "Cochez ce qui est rapporté, même sans certitude.", options: [
+  T.VIE = { id: "vie", p: "Ces éléments viennent d'une étude menée auprès de neuf personnes diagnostiquées après 50 ans et d'un article de psychiatres de la personne âgée. Le rôle d'un deuil, de la retraite ou de l'EHPAD est une proposition d'Itilib.", src: ["stagg", "gm"], titre: "Dans son histoire, que retrouve-t-on ?", aide: "Cochez ce qui est rapporté, même sans certitude.", options: [
     { v: "enfance", l: "Enfant plutôt seul, ou jugé différent" }, { v: "ecole", l: "École difficile malgré de bonnes capacités" }, { v: "travail", l: "Ruptures ou conflits répétés au travail" }, { v: "metier", l: "Métier solitaire, technique ou très réglé" },
     { v: "liens", l: "Peu de liens durables, ou un seul lien très étayant" }, { v: "psy", l: "Suivi psychiatrique long, diagnostics successifs" }, { v: "famille", l: "Autisme ou profil proche dans la famille" }, { v: "perte", l: "Révélé par un deuil, la retraite ou l'EHPAD" }] };
-  T.VU = { id: "vu", titre: "Et vous, qu'avez-vous observé ?", aide: "Pendant l'entretien ou dans le quotidien.", options: [
+  T.VU = { id: "vu", p: "Regard, voix, échange et gestes viennent d'un article sur l'examen psychiatrique de l'adulte autiste. Les réponses littérales et la gêne sensorielle viennent d'un article sur les personnes âgées.", src: ["garland", "gm"], titre: "Et vous, qu'avez-vous observé ?", aide: "Pendant l'entretien ou dans le quotidien.", options: [
     { v: "regard", l: "Regard fuyant ou très fixe" }, { v: "voix", l: "Voix monotone ou très particulière" }, { v: "litteral", l: "Réponses très littérales" }, { v: "monologue", l: "Long monologue sur un sujet" }, { v: "echange", l: "Peu d'aller-retour dans l'échange" }, { v: "gestes", l: "Gestes répétitifs" }, { v: "sens", l: "Gêne au bruit, à la lumière ou au contact" }, { v: "rituels", l: "Rituels ou ordre précis des objets" }] };
   T.AUTRES = { id: "autres", titre: "Qu'est-ce qui pourrait expliquer ces signes autrement ?", aide: "Touchez une piste pour la retenir et lire ce qui aide à la distinguer. Elle peut aussi coexister avec un TSA.", options: [
-    { v: "neuro", l: "Trouble neurocognitif", d: "Il apparaît et progresse. Un TSA est présent depuis l'enfance. Une atteinte frontotemporale débutante peut lui ressembler : un bilan neuropsychologique aide." },
-    { v: "depression", l: "Dépression", d: "Repli et perte d'élan apparus à une période repérable. Elle accompagne souvent un TSA non reconnu." },
-    { v: "anxiete", l: "Anxiété sociale", d: "La peur du jugement domine. La compréhension des codes sociaux est en principe conservée." },
-    { v: "trauma", l: "Traumatisme", d: "Évitement, sursauts et hypervigilance liés à des événements. Demander ce qui existait avant." },
-    { v: "psychose", l: "Trouble psychotique", d: "Le retrait peut se ressembler. Chercher une cassure à l'adolescence ou au début de l'âge adulte." },
-    { v: "tdah", l: "TDAH", d: "Dans l'étude du RAADS-14, plus de la moitié des personnes avec un TDAH dépassaient le seuil." },
-    { v: "toc", l: "Trouble obsessionnel", d: "Les rituels sont vécus comme imposés et pénibles. Dans un TSA, ils apaisent plutôt." },
-    { v: "personnalite", l: "Trouble de la personnalité", d: "Des traits évitants, rigides ou solitaires peuvent se ressembler. L'enfance aide à distinguer." },
-    { v: "sens", l: "Perte d'audition ou de vue", d: "Elle isole, fatigue et rend certains sons douloureux. À vérifier en premier." },
-    { v: "isolement", l: "Isolement ou deuil", d: "Des années de solitude changent les habitudes sociales. Demander comment c'était avant." },
-    { v: "medic", l: "Effet d'un médicament", d: "Ralentissement, agitation ou visage figé peuvent venir d'un traitement." }] };
+    { v: "neuro", src: ["gm"], l: "Trouble neurocognitif", d: "Il apparaît et progresse. Un TSA est présent depuis l'enfance. Une atteinte frontotemporale débutante peut lui ressembler : un bilan neuropsychologique aide." },
+    { v: "depression", src: ["gm"], l: "Dépression", d: "Repli et perte d'élan apparus à une période repérable. Elle accompagne souvent un TSA non reconnu." },
+    { v: "anxiete", src: ["gm", "garland"], l: "Anxiété sociale", d: "La peur du jugement domine. La compréhension des codes sociaux est en principe conservée." },
+    { v: "trauma", src: ["merck"], l: "Traumatisme", d: "Évitement, sursauts et hypervigilance liés à des événements. Demander ce qui existait avant." },
+    { v: "psychose", src: ["gm"], l: "Trouble psychotique", d: "Le retrait peut se ressembler. Chercher une cassure à l'adolescence ou au début de l'âge adulte." },
+    { v: "tdah", src: ["raads"], l: "TDAH", d: "Dans l'étude du RAADS-14, plus de la moitié des personnes avec un TDAH dépassaient le seuil." },
+    { v: "toc", src: ["gm"], l: "Trouble obsessionnel", d: "Les rituels sont vécus comme imposés et pénibles. Dans un TSA, ils apaisent plutôt." },
+    { v: "personnalite", src: ["gm", "fusar"], l: "Trouble de la personnalité", d: "Des traits évitants, rigides ou solitaires peuvent se ressembler. L'enfance aide à distinguer." },
+    { v: "sens", src: ["audition"], l: "Perte d'audition ou de vue", d: "Elle isole, gêne la conversation et peut rendre certains sons pénibles. À vérifier en premier." },
+    { v: "isolement", src: [], l: "Isolement ou deuil", d: "Des années de solitude changent les habitudes sociales. Demander comment c'était avant." },
+    { v: "medic", src: ["has"], l: "Effet d'un médicament", d: "Une baisse de vigilance ou une réaction inhabituelle peuvent venir d'un traitement." }] };
   T.IMPRESSION = { id: "impression", titre: "Votre impression clinique", aide: "Elle compte autant que les réponses.", options: [{ v: "oui", l: "Je souhaite explorer cette piste" }, { v: "hesite", l: "J'hésite" }, { v: "non", l: "Cela ne m'évoque pas un TSA" }] };
 
   T.ISSUES = {
@@ -248,16 +258,31 @@ globalThis.TSA = globalThis.TSA || {};
     "Le seuil de 14 vient d'une étude où des adultes, en moyenne d'environ 35 ans, répondaient seuls. Ici, un professionnel mène l'entretien : le seuil n'est qu'un repère.",
     "Dans cette étude, 54 % des adultes avec un TDAH et 36 % de ceux avec un autre trouble psychiatrique dépassaient aussi le seuil.",
     "La traduction des 14 phrases est celle d'Itilib. Elle n'est pas validée.",
-    "Les autres questions et les règles d'orientation sont propres à cet outil. Elles n'ont pas été évaluées.",
+    "Les sept autres phrases partent d'études sur des adultes autistes, souvent plus jeunes. Leur formulation et les règles d'orientation sont celles d'Itilib. Elles n'ont pas été évaluées.",
   ];
+  /* k : clé des renvois. g : groupe. a : ce que la source apporte. */
   T.SOURCES = [
-    { t: "Eriksson, Andersen et Bejerot (2013). RAADS-14 Screen. Molecular Autism, 4, 49. Licence CC BY 2.0. Phrases traduites et passées au « vous ».", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3907126/", lic: "https://creativecommons.org/licenses/by/2.0/" },
-    { t: "Hull et al. (2019). Camouflaging Autistic Traits Questionnaire (CAT-Q). Licence CC BY 4.0. Cinq phrases adaptées, sans le score d'origine.", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6394586/", lic: "https://creativecommons.org/licenses/by/4.0/" },
-    { t: "Picot et al. (2021). Version française du RAADS-R, validée chez des adultes sans déficience intellectuelle.", u: "https://pubmed.ncbi.nlm.nih.gov/32347469/" },
-    { t: "Heijnen-Kohl et al. (2017). Repérage du TSA en psychiatrie de la personne âgée, avec un questionnaire rempli par un proche.", u: "https://link.springer.com/article/10.1007/s10803-017-3185-2" },
-    { t: "Diagnosing autism spectrum disorders in older adults. GM Journal. Signes d'appel et diagnostics voisins après 65 ans.", u: "https://pavilionhealthtoday.com/gm/diagnosing-autism-spectrum-disorders-in-older-adults/" },
+    { k: "raads", g: "Échelles et outils", t: "Eriksson, Andersen et Bejerot (2013). RAADS-14 Screen. Molecular Autism, 4, 49. Licence CC BY 2.0. Phrases traduites et passées au « vous ».", a: "Quatorze phrases, leur calcul et le repère de 14. Résultats en cas de TDAH ou d'autre trouble psychiatrique.", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3907126/", lic: "https://creativecommons.org/licenses/by/2.0/" },
+    { k: "catq", g: "Échelles et outils", t: "Hull et al. (2019). Camouflaging Autistic Traits Questionnaire (CAT-Q). Licence CC BY 4.0. Cinq phrases adaptées, sans le score d'origine.", a: "Les efforts pour masquer ses difficultés.", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6394586/", lic: "https://creativecommons.org/licenses/by/4.0/" },
+    { k: "picot", g: "Échelles et outils", t: "Picot et al. (2021). Version française du RAADS-R, validée chez des adultes sans déficience intellectuelle.", a: "L'échelle complète à passer si l'évaluation se poursuit. Chez des adultes avec un autre trouble psychiatrique, 55,6 % dépassaient le seuil à tort.", u: "https://pubmed.ncbi.nlm.nih.gov/32347469/" },
+    { k: "heijnen", g: "Échelles et outils", t: "Heijnen-Kohl et al. (2017). Repérage du TSA en psychiatrie de la personne âgée, avec un questionnaire rempli par un proche.", a: "L'intérêt d'interroger un proche après 60 ans.", u: "https://link.springer.com/article/10.1007/s10803-017-3185-2" },
+    { k: "has", g: "Recommandations et articles cliniques", t: "Anesm et Haute Autorité de santé (2017). Trouble du spectre de l'autisme : interventions et parcours de vie de l'adulte.", a: "Critères, recherche d'une douleur devant un trouble soudain, effets des psychotropes, environnement adapté, accord de la personne, rôle des centres de ressources autisme.", u: "https://www.has-sante.fr/upload/docs/application/pdf/2018-02/20180213_recommandations_vdef.pdf" },
+    { k: "gm", g: "Recommandations et articles cliniques", t: "O'Regan et Tobiansky (2021). Diagnosing autism spectrum disorders in older adults. GM Journal.", a: "Signes d'appel, histoire de vie et diagnostics voisins chez la personne âgée.", u: "https://pavilionhealthtoday.com/gm/diagnosing-autism-spectrum-disorders-in-older-adults/" },
+    { k: "garland", g: "Recommandations et articles cliniques", t: "Garland, O'Rourke et Robertson (2013). Autism spectrum disorder in adults. Advances in Psychiatric Treatment.", a: "Signes à l'entretien : regard, voix, échange, gestes répétés, routines.", u: "https://www.cambridge.org/core/product/F29E4D13BDA916CC44B881DCFBDEE469/core-reader" },
+    { k: "fusar", g: "Recommandations et articles cliniques", t: "Fusar-Poli et al. (2020). Missed diagnoses and misdiagnoses of adults with autism spectrum disorder.", a: "Diagnostics souvent posés avant celui de TSA.", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8866369" },
+    { k: "conf", g: "Recommandations et articles cliniques", t: "Haute Autorité de santé (2009). Confusion aiguë chez la personne âgée : prise en charge initiale de l'agitation.", a: "Un changement brutal est une urgence médicale.", u: "https://www.has-sante.fr/upload/docs/application/pdf/2009-07/confusion_aigue_chez_la_personne_agee_-_synthese_des_recommandations.pdf" },
+    { k: "merck", g: "Recommandations et articles cliniques", t: "Manuel Merck, version pour professionnels (2026). Trouble de stress post-traumatique.", a: "Évitement et hypervigilance après un événement.", u: "https://www.merckmanuals.com/fr-ca/professional/troubles-psychiatriques/anxi%C3%A9t%C3%A9-et-troubles-li%C3%A9s-au-stress/trouble-de-stress-post-traumatique" },
+    { k: "audition", g: "Recommandations et articles cliniques", t: "Ministère de la Santé. Repérage et prise en charge de la presbyacousie.", a: "Isolement et sons mal supportés en cas de perte d'audition.", u: "https://sante.gouv.fr/reperage-et-prise-en-charge-de-la-presbyacousie" },
+    { k: "stagg", g: "Études auprès d'adultes autistes", t: "Stagg et Belcher (2019). Living with autism without knowing: receiving a diagnosis in later life.", a: "Neuf personnes diagnostiquées après 50 ans : enfance à part, école, travail, suivi pour dépression, autisme dans la famille.", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8114403" },
+    { k: "kapp", g: "Études auprès d'adultes autistes", t: "Kapp et al. (2019). Autistic adults' views and experiences of stimming. Autism.", a: "Les gestes répétés comme moyen de se réguler.", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6728747" },
+    { k: "lewis", g: "Études auprès d'adultes autistes", t: "Lewis et Stevens (2023). The lived experience of meltdowns for autistic adults. Autism.", a: "La crise, racontée par 32 adultes de 18 à 66 ans : explosion vers l'extérieur, ou crise cachée.", u: "https://autismspectrumresearch.com/wp-content/uploads/2023/01/accepted-version-the-lived-experience-of-meltdowns-for-autistics-adults.pdf" },
+    { k: "phung", g: "Études auprès d'adultes autistes", t: "Phung et al. (2021). Burnout, inertia, meltdown, and shutdown. Frontiers in Psychology.", a: "Le blocage, avec difficulté à parler. Étude menée auprès de huit jeunes, et non d'adultes.", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8595127" },
+    { k: "neville", g: "Études auprès d'adultes autistes", t: "Neville et al. (2024). Étude sur le temps que des adultes autistes passent seuls. Autism in Adulthood.", a: "Le besoin de temps seul pour récupérer, chez 16 adultes de 18 à 70 ans.", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13294714/" },
+    { k: "trevisan", g: "Études auprès d'adultes autistes", t: "Trevisan, Parker et McPartland (2021). First-hand accounts of interoceptive difficulties in autistic adults.", a: "Faim, soif ou douleur mal perçues, d'après des témoignages en ligne. Lue en résumé.", u: "https://link.springer.com/article/10.1007/s10803-020-04811-x" },
+    { k: "maclennan", g: "Études auprès d'adultes autistes", t: "MacLennan, O'Brien et Tavassoli (2022). In our own words: the complex sensory experiences of autistic adults.", a: "Gêne face aux lumières, aux odeurs et aux goûts.", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9213348" },
   ];
-
+  T.numero = (k) => T.SOURCES.findIndex((x) => x.k === k) + 1;
+  T.PROPRE = "Proposition d'Itilib, à discuter en équipe. Elle ne vient pas directement d'une des sources.";
   /* ---------- Calcul ---------- */
   /* Une phrase inversée (« vous savez bavarder ») se lit à l'envers. */
   T.signe = (item, v) => { if (!v || v === "nsp") return null; return item.inv ? { deux: "non", non: "deux", avant: "recent", recent: "avant" }[v] : v; };
@@ -285,20 +310,20 @@ globalThis.TSA = globalThis.TSA || {};
     if (e.impression === "oui" && issue === "discuter" && !atteint) raisons.push("Vous souhaitez explorer cette piste : votre impression clinique suffit à en parler en équipe.");
     if (e.cognition === "oui") raisons.push("Un trouble cognitif est connu ou suspecté : les souvenirs de jeunesse sont à confirmer par un proche.");
     if (!(e.source || []).some((x) => x === "proche" || x === "ecrits")) raisons.push("Aucun proche ni écrit ancien ne confirme l'enfance, alors que c'est l'information la plus utile.");
-    const suites = [], ajoute = (si, t) => si && suites.push(t), a = e.autres || [];
-    ajoute(issue === "reporter", "Chercher une cause médicale : confusion, infection, douleur, médicament. Évaluer le risque suicidaire si la personne est en détresse.");
+    const suites = [], ajoute = (si, t, src = "") => si && suites.push({ t, src: src.split(" ").filter(Boolean) }), a = e.autres || [];
+    ajoute(issue === "reporter", "Chercher une cause médicale : confusion, infection, douleur, médicament. Évaluer le risque suicidaire si la personne est en détresse.", "conf has");
     if (issue !== "reporter") {
-      ajoute(issue === "recent", "Demander un avis médical : examen, traitements, dépression, bilan cognitif.");
-      ajoute(issue === "explorer", "Passer la version française du RAADS-R en entier, en plusieurs fois si besoin. Elle est validée chez des adultes sans déficience intellectuelle.");
-      ajoute(issue === "explorer", "Demander un avis à une équipe qui connaît le TSA de l'adulte, par exemple via le centre de ressources autisme de la région.");
+      ajoute(issue === "recent", "Demander un avis médical : examen, traitements, dépression, bilan cognitif.", "gm has");
+      ajoute(issue === "explorer", "Passer la version française du RAADS-R en entier, en plusieurs fois si besoin. Elle est validée chez des adultes sans déficience intellectuelle, mais se trompe souvent en cas d'autre trouble psychiatrique.", "picot");
+      ajoute(issue === "explorer", "Demander un avis à une équipe qui connaît le TSA de l'adulte, par exemple via le centre de ressources autisme de la région.", "has");
       ajoute(issue === "discuter" || issue === "completer", "Prévoir un second entretien centré sur ce qui n'a pas pu être évalué.");
       ajoute(issue === "peu", "Garder la question ouverte. Reprendre ce repérage si de nouveaux éléments apparaissent.");
-      ajoute(issue !== "peu", "Rencontrer un proche qui a connu la personne jeune, et chercher des écrits : bulletins, courriers, anciens suivis.");
-      ajoute(a.includes("sens") || A.sensorialite.toujours + A.sensorialite.recent > 0, "Vérifier l'audition, la vue et les appareils.");
-      ajoute(a.includes("neuro") || e.cognition === "oui", "Demander un bilan neuropsychologique, pour distinguer ce qui est ancien de ce qui évolue.");
-      ajoute(a.includes("depression") || a.includes("trauma") || a.includes("anxiete"), "Évaluer et soigner la souffrance psychique sans attendre la réponse sur le TSA.");
-      ajoute(anciens + recents > 0, "Adapter dès maintenant : prévenir des changements, réduire le bruit, parler clairement, respecter les temps de retrait. Aucun diagnostic n'est nécessaire pour cela.");
-      ajoute(true, "Expliquer à la personne pourquoi vous posez ces questions, et recueillir son accord avant d'aller plus loin.");
+      ajoute(issue !== "peu", "Rencontrer un proche qui a connu la personne jeune, et chercher des écrits : bulletins, courriers, anciens suivis.", "gm heijnen");
+      ajoute(a.includes("sens") || A.sensorialite.toujours + A.sensorialite.recent > 0, "Vérifier l'audition, la vue et les appareils.", "audition");
+      ajoute(a.includes("neuro") || e.cognition === "oui", "Demander un bilan neuropsychologique, pour distinguer ce qui est ancien de ce qui évolue.", "gm");
+      ajoute(a.includes("depression") || a.includes("trauma") || a.includes("anxiete"), "Évaluer et soigner la souffrance psychique sans attendre la réponse sur le TSA.", "has");
+      ajoute(anciens + recents > 0, "Adapter dès maintenant : prévenir des changements, réduire le bruit, parler clairement, respecter les temps de retrait. Aucun diagnostic n'est nécessaire pour cela.", "has");
+      ajoute(true, "Expliquer à la personne pourquoi vous posez ces questions, et recueillir son accord avant d'aller plus loin.", "has");
     }
     return { score, manque, max: score + manque * 3, atteint, sous, axes, anciens, recents, inconnus, issue, raisons, suites, repondu: T.ITEMS.filter((i) => rep[i.id]).length };
   };
@@ -389,7 +414,8 @@ TSA.pdf = (blocs, champs) => {
   const place = (h) => { if (y - h < BAS) nouvelle(); };
   const ecrire = (t, o = {}) => {
     const c = o.c ?? 10.5, g = !!o.g, x0 = M + (o.x ?? 0), max = (o.l ?? W - M - x0), coul = o.coul ?? [12, 44, 54], int = c * 1.36, lignes = []; let l = "";
-    for (const mot of propre(t).split(" ")) { const e = l ? `${l} ${mot}` : mot; if (l && large(e, c, g) > max) { lignes.push(l); l = mot; } else l = e; } lignes.push(l);
+    const mots = propre(t).split(" ").flatMap((m) => (large(m, c, g) > max ? m.split(/(?<=\/)/).reduce((a, p) => { if (a.length && large(a.at(-1) + p, c, g) <= max) a[a.length - 1] += p; else a.push(p); return a; }, []) : [m]));
+    for (const mot of mots) { const e = l ? `${l} ${mot}` : mot; if (l && large(e, c, g) > max) { lignes.push(l); l = mot; } else l = e; } lignes.push(l);
     if (o.bloc) place(Math.min(lignes.length * int + (o.reserve ?? 0), 300));
     lignes.forEach((z, i) => { place(int); y -= int; if (o.puce && !i) flux += `${rgb([15, 138, 108])} rg ${x0 - 11} ${(y + c * 0.22).toFixed(1)} 3.6 3.6 re f\n`; flux += `BT /${g ? "G" : "N"} ${c} Tf ${rgb(coul)} rg ${x0} ${y.toFixed(1)} Td (${ech(z)}) Tj ET\n`; });
     y -= o.apres ?? 3;
@@ -402,12 +428,12 @@ TSA.pdf = (blocs, champs) => {
         flux += `BT /N 8.5 Tf ${rgb([70, 97, 106])} rg ${x} ${(y + 28).toFixed(1)} Td (${ech(propre(n))}) Tj ET\n${rgb([120, 145, 150])} RG 0.7 w ${x} ${(y + 4).toFixed(1)} m ${x + l} ${(y + 4).toFixed(1)} l S\n`; annots.push({ page: pages.length, r: [x, y + 5, x + l, y + 24], n }); });
       y -= 8;
     } else if (b.barre) { place(20); y -= 15; const L = W - 2 * M - 230, x = M + 150; flux += `BT /N 10 Tf ${rgb([12, 44, 54])} rg ${M} ${(y + 1).toFixed(1)} Td (${ech(propre(b.barre))}) Tj ET\n${rgb([222, 234, 235])} rg ${x} ${y.toFixed(1)} ${L} 8 re f\n${rgb([15, 138, 108])} rg ${x} ${y.toFixed(1)} ${(L * b.a).toFixed(1)} 8 re f\n${rgb([125, 175, 215])} rg ${(x + L * b.a).toFixed(1)} ${y.toFixed(1)} ${(L * b.r).toFixed(1)} 8 re f\nBT /N 9 Tf ${rgb([70, 97, 106])} rg ${x + L + 8} ${(y + 1).toFixed(1)} Td (${ech(propre(b.t))}) Tj ET\n`; }
-    else if (b.h) { y -= 8; place(46); ecrire(b.h, { c: 14, g: true, coul: [11, 95, 76], apres: 4 }); }
+    else if (b.h) { y -= 8; place(b.reserve ?? 46); ecrire(b.h, { c: 14, g: true, coul: [11, 95, 76], apres: 4 }); }
     else ecrire(b.t, b);
   }
   nouvelle();
   /* Assemblage */
-  const obj = [], N = pages.length, id = (i) => 5 + i * 2, idA = 5 + N * 2, pied = propre("Itilib, repérage TSA après 65 ans. Sans valeur diagnostique. Version de travail non validée.");
+  const obj = [], N = pages.length, id = (i) => 5 + i * 2, idA = 5 + N * 2, pied = propre(TSA.PIED);
   obj[1] = `<</Type/Catalog/Pages 2 0 R/Lang(fr-FR)/AcroForm<</NeedAppearances true/DA(/Helv 11 Tf 0 g)/DR<</Font<</Helv 3 0 R>>>>/Fields[${annots.map((_, i) => `${idA + i} 0 R`).join(" ")}]>>>>`;
   obj[2] = `<</Type/Pages/Count ${N}/Kids[${pages.map((_, i) => `${id(i)} 0 R`).join(" ")}]>>`;
   obj[3] = "<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>"; obj[4] = "<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>";
@@ -425,14 +451,15 @@ TSA.compteRendu = (e) => {
   b.push({ t: T.AVERTISSEMENT, g: true, c: 11, apres: 6 }, { h: I.titre }, { t: I.texte }, { h: "Pourquoi cette orientation" }, ...r.raisons.map((t) => ({ t, x: 12, puce: true })));
   b.push({ h: "Les cinq domaines" }, ...r.axes.map((a) => ({ barre: a.nom, a: a.toujours / a.total, r: a.recent / a.total, t: `${a.toujours} sur ${a.total}` })), { t: "Vert : signes présents aujourd'hui et déjà dans la jeunesse. Bleu : signes récents.", c: 9, coul: [70, 97, 106], apres: 6 });
   b.push({ h: `RAADS-14 : ${r.manque ? `entre ${r.score} et ${r.max}` : r.score} sur 42` }, { t: `Repère de l'étude : 14. ${r.sous.map((s) => `${s.nom} : ${s.score} sur ${s.max}${s.manque ? ` (${s.manque} non évaluée${s.manque > 1 ? "s" : ""})` : ""}`).join(". ")}.` }, { t: "Ce seuil a été établi chez des adultes plus jeunes, qui répondaient seuls. Il n'est pas validé après 65 ans.", c: 9.5, coul: [70, 97, 106] });
-  b.push({ h: "Pour la suite" }, ...r.suites.map((t) => ({ t, x: 12, puce: true })));
+  b.push({ h: "Pour la suite" }, ...r.suites.map((x) => ({ t: `${x.t} ${x.src.length ? `[${x.src.map(T.numero).join(", ")}]` : "[Itilib]"}`, x: 12, puce: true })));
   b.push({ h: "Contexte" }, { t: `Renseigné par : ${choix(q("source"), e.source).join(", ").toLowerCase() || "non précisé"}. Trouble cognitif connu : ${(choix(q("cognition"), e.cognition)[0] || "non précisé").toLowerCase()}. Impression clinique : ${(choix(T.IMPRESSION, e.impression)[0] || "non précisée").toLowerCase()}.` });
   for (const [t, d, k] of [["Dans son histoire", T.VIE, "vie"], ["Observé pendant l'entretien", T.VU, "vu"], ["Autres explications à examiner", T.AUTRES, "autres"]]) b.push({ t: `${t} :`, g: true, apres: 1 }, { t: choix(d, e[k]).join(" ; ") || "Rien de noté.", apres: 6 });
-  b.push({ h: "Réponses" }, { t: "L'origine de chaque phrase est indiquée entre parenthèses. Seules celles du RAADS-14 comptent dans le score. Celles du CAT-Q, une échelle sur les efforts pour masquer ses difficultés, sont adaptées et reprises sans score.", c: 9.5, coul: [70, 97, 106], apres: 6 }); for (const a of T.AXES) { b.push({ t: a.nom, g: true, bloc: true, reserve: 30, apres: 1 }); for (const i of a.items) b.push({ t: `${i.t} ${T.REPONSES.find((x) => x.v === e.rep[i.id])?.c ?? "Non évalué"}${i.r ? ` (RAADS-14, n° ${i.r}${i.inv ? ", phrase inversée : oui = à l'aise" : ""})` : i.c ? ` (adapté du CAT-Q, ${i.c})` : " (question Itilib, sans score)"}`, x: 12, puce: true, c: 9.5, apres: 2 }); }
-  b.push({ h: "Limites" }, ...T.LIMITES.map((t) => ({ t, x: 12, puce: true, c: 9.5 })), { h: "Sources" }, ...T.SOURCES.map((s) => ({ t: `${s.t} ${s.u}${s.lic ? ` Licence : ${s.lic}` : ""}`, x: 12, puce: true, c: 9 })));
+  b.push({ h: "Réponses" }, { t: "L'origine de chaque phrase est indiquée entre parenthèses. Seules celles du RAADS-14 comptent dans le score. Celles du CAT-Q, une échelle sur les efforts pour masquer ses difficultés, sont adaptées et reprises sans score.", c: 9.5, coul: [70, 97, 106], apres: 6 }); for (const a of T.AXES) { b.push({ t: a.nom, g: true, bloc: true, reserve: 30, apres: 1 }); for (const i of a.items) b.push({ t: `${i.t} ${T.REPONSES.find((x) => x.v === e.rep[i.id])?.c ?? "Non évalué"}${i.r ? ` (RAADS-14, n° ${i.r}${i.inv ? ", phrase inversée : oui = à l'aise" : ""})` : i.c ? ` (adapté du CAT-Q, ${i.c})` : ` (sans score, formulation Itilib d'après [${T.ITEMS.find((x) => x.id === i.id).src.map(T.numero).join(", ")}])`}`, x: 12, puce: true, c: 9.5, apres: 2 }); }
+  b.push({ h: "Limites" }, ...T.LIMITES.map((t) => ({ t, x: 12, puce: true, c: 9.5 })), { h: "Sources" }, { t: "Les numéros entre crochets renvoient à cette liste. « Itilib » signale une proposition de l'outil, non évaluée.", c: 9 }, ...T.SOURCES.map((s, i) => ({ t: `${i + 1}. ${s.t} ${s.u}${s.lic ? ` Licence : ${s.lic}` : ""}`, c: 8.5, apres: 2 })));
   return b;
 };
 TSA.CHAMPS = ["Nom et prénom", "Date de naissance", "Professionnel et fonction", "Date de l'entretien"];
+TSA.PIED = "Itilib, repérage TSA après 65 ans. Sans valeur diagnostique. Version de travail non validée.";
 </script>
 <script>
 {
@@ -457,8 +484,14 @@ TSA.CHAMPS = ["Nom et prénom", "Date de naissance", "Professionnel et fonction"
       <section class="bande avert"><h2>Sans valeur diagnostique</h2><p>${esc(T.AVERTISSEMENT.replace("Ce repérage n'a pas de valeur diagnostique. ", ""))}</p></section>
       <section class="bande axes"><h2>Cinq domaines, ${T.ITEMS.length} phrases</h2><ul>${T.AXES.map((a, i) => `<li style="--i:${i}"><svg class="petale" viewBox="-60 -112 120 116" aria-hidden="true"><path class="contour-p" pathLength="1" stroke="${COUL[i]}" d="M0 0C-38.2 -21.2 -44.5 -76.3 0 -106 44.5 -76.3 38.2 -21.2 0 0Z"/><g transform="scale(106)"><g class="pousse">${relief(COUL[i])}</g></g></svg><div><h3>${a.nom}</h3><p>${esc(a.bref)}</p></div></li>`).join("")}</ul></section>
       <section class="bande mode"><h2>Comment faire</h2><ol><li><b>C'est vous qui répondez.</b> Lisez chaque phrase à la personne, ou à un proche qui la connaît bien, puis choisissez la réponse.</li><li><b>Demandez toujours « et quand vous étiez jeune ? »</b> Un TSA est présent depuis l'enfance. Un signe récent oriente vers autre chose.</li><li><b>« On ne sait pas » est une vraie réponse.</b> Elle ne compte ni pour, ni contre.</li><li><b>Aucun nom ici.</b> Le compte rendu à télécharger laisse un emplacement vide pour l'identité.</li></ol></section>
-      <section class="bande plus"><h2>Sur quoi il s'appuie</h2><p>Quatorze phrases viennent du <span style="white-space:nowrap">RAADS-14</span> Screen, la version courte publiée du RAADS-R. Elles gardent leur calcul d'origine. Cinq phrases sur le masking sont adaptées du CAT-Q. Les autres complètent vos domaines, sans score.</p><details><summary>Les limites à connaître</summary><ul>${T.LIMITES.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details><details><summary>Les sources</summary><ul>${T.SOURCES.map((s) => `<li>${esc(s.t)} <a href="${s.u}" target="_blank" rel="noopener">Ouvrir la source</a>${s.lic ? ` <a href="${s.lic}" target="_blank" rel="noopener">Lire la licence</a>` : ""}</li>`).join("")}</ul></details><details><summary>Confidentialité et RGPD</summary><p>Vos réponses restent dans la mémoire de cette page, sur votre appareil. Rien n'est enregistré ni envoyé : fermer la page efface tout. Une fois téléchargé et complété, le compte rendu contient des données de santé. Il relève alors du secret professionnel et des règles de votre établissement.</p><p>Éditeur : Guillaume Blanchevoy, <a href="mailto:contact@itilib.fr">contact@itilib.fr</a></p></details></section>`;
+      <section class="bande plus"><h2>Sur quoi il s'appuie</h2><p>Quatorze phrases viennent du <span style="white-space:nowrap">RAADS-14</span> Screen, la version courte publiée du RAADS-R, avec leur calcul d'origine. Cinq phrases sur le masking sont adaptées du CAT-Q. Sept autres partent d'études et de recommandations, sans score. Chaque phrase indique d'où elle vient.</p>
+        <div class="groupes">${[...new Set(T.SOURCES.map((x) => x.g))].map((g) => `<div><h3>${g}</h3><ul class="fiches">${T.SOURCES.filter((x) => x.g === g).map((x) => fiche(x.k)).join("")}</ul></div>`).join("")}</div>
+        <p class="propre"><b>Ce qui vient d'Itilib :</b> la traduction du RAADS-14, les mots des sept phrases sans score, les règles d'orientation et les conseils marqués « Itilib ». Rien de cela n'a été évalué.</p><details><summary>Les limites à connaître</summary><ul>${T.LIMITES.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details><details><summary>Confidentialité et RGPD</summary><p>Vos réponses restent dans la mémoire de cette page, sur votre appareil. Rien n'est enregistré ni envoyé : fermer la page efface tout. Une fois téléchargé et complété, le compte rendu contient des données de santé. Il relève alors du secret professionnel et des règles de votre établissement.</p><p>Éditeur : Guillaume Blanchevoy, <a href="mailto:contact@itilib.fr">contact@itilib.fr</a></p></details></section>`;
   }
+  /* Renvois : un numéro par source, ou « Itilib » quand la proposition vient de l'outil. Le toucher ouvre le détail. */
+  const ref = (src, seul) => (src.length ? src.map((k) => k === "itilib" ? ref([]) : `<button type="button" class="ref" data-src="${k}" aria-label="Source ${T.numero(k)}">${T.numero(k)}</button>`).join("") : seul ? "" : `<button type="button" class="ref itl" data-src="itilib">Itilib</button>`);
+  const fiche = (k) => { const s = T.SOURCES.find((x) => x.k === k); return `<li><p><b>${T.numero(k)}.</b> ${esc(s.t)}</p><p class="apport">${esc(s.a)}</p><a href="${s.u}" target="_blank" rel="noopener">Ouvrir la source</a>${s.lic ? ` <a href="${s.lic}" target="_blank" rel="noopener">Lire la licence</a>` : ""}</li>`; };
+  function montrer(titre, texte, cles) { const d = $("#d-source"); d.querySelector("h2").textContent = titre; d.querySelector(".corps-s").innerHTML = `${texte ? `<p>${esc(texte)}</p>` : ""}${cles.length ? `<ul class="fiches">${cles.map(fiche).join("")}</ul>` : ""}`; d.showModal(); d.querySelector("h2").focus(); d.firstElementChild.scrollTop = 0; }
   const avancer = (n) => document.documentElement.style.setProperty("--avance", n);
   /* Tuiles de choix : un pictogramme, un libellé, et un pétale qui éclot quand le choix est retenu. */
   const AVEC_PICTOS = false; /* true : remet un pictogramme sur chaque tuile. */
@@ -468,8 +501,8 @@ TSA.CHAMPS = ["Nom et prénom", "Date de naissance", "Professionnel et fonction"
     ecran = "entretien"; const x = ETAPES[pos], partie = PARTIES.findLastIndex((p) => pos >= p.de), P0 = PARTIES[partie], fin = PARTIES[partie + 1]?.de ?? ETAPES.length; avancer((pos + 1) / ETAPES.length);
     let corps = "";
     if (x.type === "cadre") corps = `<h1 class="g" tabindex="-1">Avant de commencer</h1>${T.CADRE.map((q) => `<section class="bloc"><h2>${esc(q.titre)}</h2>${q.aide ? `<p class="aide">${esc(q.aide)}</p>` : ""}${puces(q, q.id, q.multi)}</section>`).join("")}`;
-    if (x.type === "item") corps = `<div class="carte sombre ax${T.AXES.findIndex((a) => a.id === x.i.axe)}"><p class="axe"><i style="background:${COUL[T.AXES.findIndex((a) => a.id === x.i.axe)]}"></i>${x.nom}</p><h1 tabindex="-1">${esc(x.i.t)}</h1>${x.i.aide ? `<p class="aide">${esc(x.i.aide)}</p>` : ""}</div><div class="reps">${T.REPONSES.map((r) => `<button type="button" class="rep r-${r.v}" data-r="${r.v}" aria-pressed="${e.rep[x.i.id] === r.v}">${esc(r.l)}</button>`).join("")}</div>`;
-    if (x.type === "choix") corps = `<h1 class="g" tabindex="-1">${esc(x.q.titre)}</h1><p class="aide">${esc(x.q.aide)}</p>${puces(x.q, x.q.id, x.q !== T.IMPRESSION)}`;
+    if (x.type === "item") corps = `<div class="carte sombre ax${T.AXES.findIndex((a) => a.id === x.i.axe)}"><p class="axe"><i style="background:${COUL[T.AXES.findIndex((a) => a.id === x.i.axe)]}"></i>${x.nom}</p><h1 tabindex="-1">${esc(x.i.t)}</h1>${x.i.aide ? `<p class="aide">${esc(x.i.aide)}</p>` : ""}<button type="button" class="pourquoi" data-pourquoi="${x.i.id}">D'où vient cette question ?</button></div><div class="reps">${T.REPONSES.map((r) => `<button type="button" class="rep r-${r.v}" data-r="${r.v}" aria-pressed="${e.rep[x.i.id] === r.v}">${esc(r.l)}</button>`).join("")}</div>`;
+    if (x.type === "choix") corps = `<h1 class="g" tabindex="-1">${esc(x.q.titre)}</h1><p class="aide">${esc(x.q.aide)}</p>${puces(x.q, x.q.id, x.q !== T.IMPRESSION)}${x.q.p ? `<button type="button" class="pourquoi clair" data-pourquoi="${x.q.id}">D'où vient cette question ?</button>` : ""}`;
     zone.innerHTML = `<div class="atelier"><nav class="parties" aria-label="Parties de l'entretien">${PARTIES.map((p, i) => `<button type="button" data-va="${p.de}"${i === partie ? ' aria-current="step"' : ""}>${p.nom}</button>`).join("")}</nav>
       <div class="scene">${fin - P0.de > 1 ? `<div class="pas" role="img" aria-label="${pos - P0.de + 1} sur ${fin - P0.de}">${Array.from({ length: fin - P0.de }, (_, k) => { const y = ETAPES[P0.de + k]; return `<i class="${k === pos - P0.de ? "ici" : ""}${y.i && e.rep[y.i.id] ? " fait" : ""}"></i>`; }).join("")}</div>` : ""}${corps}
       <div class="bas"><button type="button" class="vide" data-a="${pos ? "avant" : "accueil"}">Retour</button>${x.type === "item" && !retourResultat ? `<button type="button" class="lien" data-a="apres">Passer</button>` : `<button type="button" class="plein" data-a="apres">${retourResultat || pos === ETAPES.length - 1 ? "Voir le résultat" : "Continuer"}</button>`}</div></div></div>`;
@@ -481,8 +514,9 @@ TSA.CHAMPS = ["Nom et prénom", "Date de naissance", "Professionnel et fonction"
       <div class="corps"><section><h2>Pourquoi cette orientation</h2><ul>${r.raisons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
       <section><h2>Les cinq domaines</h2><div class="dom">${r.axes.map((a, i) => `<button type="button" data-va="${PARTIES[i + 1].de}"><i style="background:${COUL[i]}"></i><b>${a.nom}</b><span>${a.toujours} depuis toujours${a.recent ? `, ${a.recent} récent${a.recent > 1 ? "s" : ""}` : ""}${a.avant ? `, ${a.avant} avant 16 ans seulement` : ""}${a.inconnu ? `, ${a.inconnu} non évalué${a.inconnu > 1 ? "s" : ""}` : ""}, sur ${a.total}</span></button>`).join("")}</div><p class="petit">Pétale plein : signes présents aujourd'hui et déjà dans la jeunesse. Contour coloré : signes récents. Touchez un domaine pour revoir les réponses.</p></section>
       <section><h2>RAADS-14 : ${r.manque ? `entre ${r.score} et ${r.max}` : r.score} sur 42</h2><div class="jauge"><i style="width:${part(r.score)}"></i>${r.manque ? `<i class="flou" style="left:${part(r.score)};width:${part(r.max - r.score)}"></i>` : ""}<b style="left:${part(14)}"><span>Repère de l'étude${"\u00a0"}: 14</span></b></div><ul class="sous">${r.sous.map((s) => `<li>${s.nom}<b>${s.score} sur ${s.max}${s.manque ? `, ${s.manque} non évaluée${s.manque > 1 ? "s" : ""}` : ""}</b></li>`).join("")}</ul><p class="petit">Ce seuil vient d'adultes plus jeunes, qui répondaient seuls. Il n'est pas validé après 65 ans. Beaucoup de personnes avec un TDAH ou un autre trouble psychiatrique le dépassent aussi.</p></section>
-      <section><h2>Pour la suite</h2><ul>${r.suites.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>
-      ${e.autres.length ? `<section><h2>Autres explications à examiner</h2><dl>${T.AUTRES.options.filter((o) => e.autres.includes(o.v)).map((o) => `<dt>${o.l}</dt><dd>${esc(o.d)}</dd>`).join("")}</dl></section>` : ""}
+      <section><h2>Pour la suite</h2><ul>${r.suites.map((x) => `<li>${esc(x.t)} ${ref(x.src)}</li>`).join("")}</ul></section>
+      ${e.autres.length ? `<section><h2>Autres explications à examiner</h2><dl>${T.AUTRES.options.filter((o) => e.autres.includes(o.v)).map((o) => `<dt>${o.l}</dt><dd>${esc(o.d)} ${ref(o.src)}</dd>`).join("")}</dl></section>` : ""}
+      <section><h2>Sources</h2><p class="petit sansmarge">Touchez un numéro pour lire ce que dit la source. « Itilib » signale une proposition de l'outil.</p><button type="button" class="vide" data-a="sources">Voir les ${T.SOURCES.length} sources</button></section>
       <div class="rang"><button type="button" class="vide" data-va="0">Revoir les réponses</button><button type="button" class="lien" data-a="recommencer">Nouvel entretien</button></div></div>`;
     scrollTo({ top: 0, behavior: "instant" }); $("h1").focus({ preventScroll: true });
   }
@@ -492,10 +526,12 @@ TSA.CHAMPS = ["Nom et prénom", "Date de naissance", "Professionnel et fonction"
     catch { dire("Le téléchargement n'a pas abouti. Réessayez."); }
   }
   const suivant = () => { clearTimeout(attente); if (retourResultat && ETAPES[pos].type !== "item") return bouger(resultat); if (pos >= ETAPES.length - 1) return bouger(resultat); pos++; bouger(etape); };
-  const ACTIONS = { commencer: () => { pos = 0; bouger(etape); }, avant: () => { pos--; bouger(etape); }, apres: () => (retourResultat ? bouger(resultat) : suivant()), accueil: () => { clearTimeout(attente); attente = 0; bouger(() => { accueil(); scrollTo({ top: 0, behavior: "instant" }); $("h1").focus({ preventScroll: true }); }); }, reprendre: () => bouger(retourResultat ? resultat : etape), pdf, recommencer: () => $("#d-effacer").showModal(), effacer: () => { e = vide(); pos = 0; retourResultat = false; $("#d-effacer").close(); bouger(() => { accueil(); scrollTo({ top: 0, behavior: "instant" }); }); }, resultat: () => bouger(resultat) };
+  const ACTIONS = { sources: () => montrer("Les sources de cet outil", "", T.SOURCES.map((x) => x.k)), commencer: () => { pos = 0; bouger(etape); }, avant: () => { pos--; bouger(etape); }, apres: () => (retourResultat ? bouger(resultat) : suivant()), accueil: () => { clearTimeout(attente); attente = 0; bouger(() => { accueil(); scrollTo({ top: 0, behavior: "instant" }); $("h1").focus({ preventScroll: true }); }); }, reprendre: () => bouger(retourResultat ? resultat : etape), pdf, recommencer: () => $("#d-effacer").showModal(), effacer: () => { e = vide(); pos = 0; retourResultat = false; $("#d-effacer").close(); bouger(() => { accueil(); scrollTo({ top: 0, behavior: "instant" }); }); }, resultat: () => bouger(resultat) };
   document.addEventListener("click", (ev) => {
     const lien = ev.target.closest("a.vers-itilib"); if (lien && Object.keys(e.rep).length && !lien.target) { ev.preventDefault(); $("#quitter").href = lien.getAttribute("href"); return $("#d-quitter").showModal(); }
     const b = ev.target.closest("button"); if (!b) return; const d = b.dataset; dire("");
+    if (d.src) return d.src === "itilib" ? montrer("Proposition d'Itilib", T.PROPRE, []) : montrer("Source", "", [d.src]);
+    if (d.pourquoi) { const i = [...T.ITEMS, T.VIE, T.VU].find((x) => x.id === d.pourquoi); return montrer("D'où vient cette question ?", i.p, i.src); }
     if ("ferme" in d) return b.closest("dialog").close(); if (d.a) return ACTIONS[d.a]();
     if (d.va) { clearTimeout(attente); pos = +d.va; return bouger(etape); }
     if (d.r) { if (attente) return; const i = ETAPES[pos].i; e.rep[i.id] = d.r; document.querySelectorAll(".rep").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); attente = setTimeout(() => { attente = 0; if (retourResultat) { pos++; return bouger(ETAPES[pos]?.type === "item" && ETAPES[pos].i.axe === i.axe ? etape : resultat); } suivant(); }, calme() ? 0 : 230); return; }
